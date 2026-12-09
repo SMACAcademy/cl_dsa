@@ -1,5 +1,5 @@
-/* The landing page's own palette: dark first, whatever the app theme, because the page sits on
-   a night-sky world. Text pairs meet WCAG AA on the glass panels. */
+/* The landing page owns its palette; the dark values are the default fallback.
+   The app theme overrides them below so the world, glass and text stay in sync. */
 .landing {
   --lw-bg: #070b17;
   --lw-surface: #0e1528;
@@ -16,6 +16,36 @@
   background-color: var(--lw-bg);
   color: var(--lw-text);
   color-scheme: dark;
+}
+
+html[data-theme="light"] .landing {
+  --lw-bg: #f5f6fa;
+  --lw-surface: #ffffff;
+  --lw-text: #131926;
+  --lw-muted: #525c6e;
+  --lw-line: rgba(19, 25, 38, 0.16);
+  --lw-accent: #a5b4fc;
+  --lw-structures: #6b3fa0;
+  --lw-algorithms: #075985;
+  --lw-systems: #047857;
+  --lw-ai: #92400e;
+  color-scheme: light;
+}
+
+html[data-theme="light"] .landing .glass {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(19, 25, 38, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 20px 60px -20px rgba(31, 41, 55, 0.16);
+}
+
+html[data-theme="light"] .landing .glass-strong {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(19, 25, 38, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 20px 60px -20px rgba(31, 41, 55, 0.14);
 }
 
 .lw-backdrop {
