@@ -10,7 +10,19 @@ An interactive lab for data structures, algorithms and system design. Every idea
 
 **Live site:** https://smacacademy.github.io/cl_dsa/ (published from `main` by GitHub Actions)
 
-![AlgoVerse learning universe](docs/assets/pyramid-universe.svg)
+[![AlgoVerse: see algorithms come alive](docs/assets/social-preview.png)](https://smacacademy.github.io/cl_dsa/)
+
+> ⭐ **If AlgoVerse helps you learn or teach, please star the repository.** Stars are how other
+> learners find it, and they keep this free project going.
+
+## Who it's for
+
+- **Students and interview candidates:** see why an algorithm works instead of memorising it, then
+  practise system design the way interviews ask for it.
+- **Working engineers:** learn how real systems scale, fail and recover, including connecting to
+  mainframes and adding AI (RAG, agents, guardrails, evals) safely.
+- **Teachers and mentors:** project any lesson in class; every step is animated and has a
+  self-check question. It's free and needs no accounts.
 
 ## What's inside
 
@@ -22,6 +34,8 @@ An interactive lab for data structures, algorithms and system design. Every idea
 | **Case studies** | 110 real products designed step by step by combining the lessons learned so far: results-day traffic, train booking, payments, chat history, fraud checks, zero-downtime migrations, mobile banking on a mainframe, an AI help assistant and more, up to capstones for a video platform, an AI claims desk and AlgoVerse itself. Each step names the concept it applies, and each ends with an open design question. |
 | **Design Lab** | Draw the system yourself: drag boxes onto a canvas, connect them, and press *Check my design*. Fifteen problems (link shortener, results day, live scores, group chat, balances from a mainframe, a help assistant with sources, a booking agent and more) are marked out of 100 with a reason for every point, then compared with a model answer in 3D. Bring your own problem too: write it down, draw a design, run general checks, and copy a ready-made prompt for a full review from the AI assistant you use. Works with mouse, touch and keyboard. |
 | **Practice, Playground, Projects** | Shuffled self-check rounds, real Python running in your browser, and seven guided projects (autocomplete, LRU cache, rate limiter, maze solver, search engine, hash ring, link shortener). |
+
+![A case study step: an AI claims desk, with animated data flow and a self-check question](docs/assets/lesson.png)
 
 ## Join in
 
