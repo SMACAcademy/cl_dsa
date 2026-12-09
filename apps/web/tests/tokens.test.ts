@@ -28,6 +28,19 @@ function contrast(a: string, b: string): number {
   return (hi! + 0.05) / (lo! + 0.05);
 }
 
+const landingCss = readFileSync(new URL("../src/features/landing/landing.css", import.meta.url), "utf8");
+
+function landingBlock(selector: string): Record<string, string> {
+  const start = landingCss.indexOf(`${selector} {`);
+  if (start < 0) throw new Error(`selector not found: ${selector}`);
+  const body = landingCss.slice(start, landingCss.indexOf("}", start));
+  return Object.fromEntries(
+    [...body.matchAll(/--lw-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map((m) => [m[1]!, m[2]!]),
+  );
+}
+
+const landingLight = landingBlock('html[data-theme="light"] .landing');
+
 const themes = { light: block(":root"), dark: block(':root[data-theme="dark"]') };
 
 describe("design tokens", () => {
@@ -58,6 +71,16 @@ describe("design tokens", () => {
   it("theme.ts browser-chrome colours match the surface tokens", () => {
     expect(THEME_COLORS.light).toBe(themes.light.surface);
     expect(THEME_COLORS.dark).toBe(themes.dark.surface);
+  });
+
+  it("the light landing palette keeps glass text and 3D labels at WCAG AA", () => {
+    // A 92% white glass surface over black is the darkest possible backdrop.
+    const darkestGlass = "#ebebeb";
+    for (const token of ["text", "muted", "structures", "algorithms", "systems", "ai"]) {
+      expect(contrast(landingLight[token]!, darkestGlass)).toBeGreaterThanOrEqual(4.5);
+    }
+    // The primary landing CTA uses the app's dark ink on the light accent fill.
+    expect(contrast("#0b1020", landingLight.accent!)).toBeGreaterThanOrEqual(4.5);
   });
 
   describe.each(Object.entries(themes))("%s theme contrast (WCAG 2.2 AA)", (_name, t) => {
