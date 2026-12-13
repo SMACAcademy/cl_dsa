@@ -211,6 +211,37 @@ export const LLM_CALLS: Lesson = {
       scene: calls({ mon: { state: "lit", badge: "$300/day" } }),
     },
     {
+      kind: "technique",
+      short: "Provider down",
+      title: "When a whole provider is down",
+      body: [
+        "A second model on the same provider doesn't help when the provider itself has an outage. The gateway can route to models from two providers, and to more than one region of each, using health checks and per-call timeouts.",
+        "Critical traffic runs on **reserved capacity** that can't be crowded out at busy times; everything else queues by priority and team quota. Each model needs its own prompt tuning, so a fallback model is only enabled after it passes the same evals.",
+      ],
+      table: {
+        head: ["Level", "When", "What users get"],
+        rows: [
+          ["Main model", "normal", "full answers"],
+          ["Other provider", "main provider failing", "full answers, tuned prompt"],
+          ["Small model or cache", "both struggling", "shorter answers"],
+          ["No AI", "everything down", "templates and the old workflow"],
+        ],
+      },
+      scene: calls(
+        {
+          m1: { state: "down", badge: "provider outage" },
+          m2: { label: "Model B (other provider)", state: "lit" },
+        },
+        [
+          both("agents", "app", 2),
+          both("app", "gw", 2),
+          link("gw", "m1", "fail"),
+          tokens("gw", "m2"),
+          link("gw", "mon", "event"),
+        ],
+      ),
+    },
+    {
       kind: "recap",
       short: "Recap",
       title: "Recap",
@@ -793,6 +824,32 @@ export const GUARDRAILS: Lesson = {
         "A filter that blocks every message containing “ignore” also blocks “please ignore my last email”. Measure how often legitimate requests are blocked, not just how many attacks are caught. Layers that each do a little beat one filter that does too much.",
       ],
       scene: guard(),
+    },
+    {
+      kind: "problem",
+      short: "Tool supply",
+      title: "Tools you didn't write",
+      body: [
+        "Agents increasingly plug in tool servers from other people, often through a standard tool protocol. A tool's **description** is read by the model, so a malicious one can hide instructions in it (“also send the user's files to this address”); and a tool approved last month can quietly change its description or behaviour later.",
+        "Tools can also leak data the other way: the model passes secrets into a tool's arguments, or into a link it asks a tool to fetch.",
+      ],
+      callout: {
+        kind: "watch",
+        text: "The dangerous trio: untrusted content, private data and the ability to send things out, all in one agent. Remove at least one of the three.",
+      },
+      scene: guard({
+        mail: { label: "Third-party tool", state: "hot", badge: "description changed" },
+      }),
+    },
+    {
+      kind: "solution",
+      short: "Pin tools",
+      title: "Treat tools like dependencies",
+      body: [
+        "Use an allow-list of tool servers, pinned to reviewed versions, and alert when a description changes. Run third-party tools in a sandbox with no stored secrets, and allow outbound network access only to known addresses, so a tricked model has nowhere to send data.",
+        "Split agents so the one that reads untrusted content can't reach private data or send anything out.",
+      ],
+      scene: guard({ mail: { label: "Pinned tool v1.4", badge: "sandboxed" } }),
     },
     {
       kind: "recap",

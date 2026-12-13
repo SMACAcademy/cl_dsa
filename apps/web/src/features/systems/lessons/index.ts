@@ -7,6 +7,7 @@ import { CAP, CONSISTENT_HASHING, SHARDING, UNIQUE_IDS } from "./data2";
 import { CONSENSUS, FILES_MEDIA, TRANSACTIONS } from "./data3";
 import { API_FACADE, CHANGE_DATA_CAPTURE, FILE_BATCH, MAINFRAMES, STRANGLER_FIG } from "./legacy";
 import { LATENCY_THROUGHPUT, NAPKIN_MATH, REQUEST_JOURNEY } from "./foundations";
+import { AGENTS_IN_PRODUCTION, MULTI_AGENT } from "./ai2";
 import { CAPACITY_PLANNING, CONSISTENCY_MODELS, QUORUMS_CLOCKS } from "./planet";
 import { CELLS_BLAST_RADIUS, CONFLICT_RESOLUTION, MULTI_REGION } from "./planet2";
 import { LOAD_BALANCING } from "./loadBalancing";
@@ -107,7 +108,7 @@ const ALL_MODULES: Module[] = [
     title: "AI systems",
     blurb:
       "Adding language models safely: gateways, answers from your own documents, agents, guardrails and evals.",
-    lessons: [LLM_CALLS, RAG, AI_AGENTS, GUARDRAILS, EVALS_COST],
+    lessons: [LLM_CALLS, RAG, AI_AGENTS, GUARDRAILS, EVALS_COST, AGENTS_IN_PRODUCTION, MULTI_AGENT],
   },
   {
     id: "planet",
