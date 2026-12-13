@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams, useSearchParams } from "react-router";
 import { YourTurn } from "../community/YourTurn";
+import { FollowUps } from "./cases/FollowUps";
 import {
   AUTOPLAY_SPEEDS,
   readAutoplay,
@@ -365,6 +366,8 @@ export function LessonView({ lesson, where, prev, next, base, concepts = [] }: L
       </div>
 
       {lesson.lab && <Lab lab={lesson.lab} title={t("systems.tryIt")} />}
+
+      {base === "/systems/case" && <FollowUps id={lesson.id} />}
 
       <YourTurn id={lesson.id} title={lesson.title} isCase={base === "/systems/case"} />
 

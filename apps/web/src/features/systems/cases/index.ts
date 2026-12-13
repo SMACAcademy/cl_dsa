@@ -142,6 +142,13 @@ import {
   REBOOKING_AGENT,
   WIKI_ASSISTANT,
 } from "./batch18";
+import {
+  AGENT_PLATFORM,
+  COLLABORATIVE_DOCS_GLOBAL,
+  GLOBAL_PAYMENTS,
+  GLOBAL_RATE_LIMITER,
+  RIDE_DISPATCH_PARTITION,
+} from "./batch19";
 
 /** Within a checkpoint, studies appear in this order: smaller combinations first. */
 const ALL: readonly CaseStudy[] = [
@@ -255,6 +262,11 @@ const ALL: readonly CaseStudy[] = [
   INVOICE_INTAKE,
   REBOOKING_AGENT,
   AI_CLAIMS_DESK,
+  GLOBAL_RATE_LIMITER,
+  RIDE_DISPATCH_PARTITION,
+  COLLABORATIVE_DOCS_GLOBAL,
+  GLOBAL_PAYMENTS,
+  AGENT_PLATFORM,
 ];
 
 const moduleIndexOf = (lessonId: string) =>

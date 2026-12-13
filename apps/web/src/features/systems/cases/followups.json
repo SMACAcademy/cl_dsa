@@ -1,0 +1,577 @@
+{
+  "exam-results-day": [
+    "A national board now publishes 180 million results at 10:00, about 850,000 requests a second. With one results server and a 500-connection database, which limit do you hit first?",
+    "At 10:00:05 the only data centre hosting the results server and database loses power. What should 1.8 million waiting students see, and how quickly must a second site take over?",
+    "The board now wants every student to see their rank among all 1.8 million at 10:00. What does that add to your napkin maths, and when must the ranks be computed?"
+  ],
+  "recipe-blog": [
+    "The mango pickle post goes global: 12,000 page views a second and 300 Gbit/s of photos. The CDN copes, but what happens to the 60-second page cache, the session store and two servers?",
+    "The shared session store sits in one zone, and that zone drops off the network while both blog servers stay up. What do readers and logged-in commenters see, and what should they see?",
+    "Meera wants to halve her hosting bill now the spike is over, yet stay ready for the next one. Which of the five pieces would you shrink or drop first, and what risk returns?"
+  ],
+  "exam-results-scaled": [
+    "Every board in the country publishes at 10:00 on the same day: 180 million results, 360 GB of warm cache and about 850,000 requests a second. Does pre-warming and pre-scaling still hold?",
+    "At 10:01 the cloud region running all fourteen servers and the warm cache goes dark. Results are read-only. How fast could another region serve them, and what must already be there at 09:30?",
+    "Roll numbers are sequential and birth dates fall within about three years. How would you stop someone scraping all 1.8 million results through your sessionless lookup without slowing real students?"
+  ],
+  "library-catalogue": [
+    "The catalogue goes national: 4,200 branches, 30 million members and 200 million books. Which gives out first: the single leader taking loans, the change stream feeding search, or the two replicas?",
+    "The change stream feeding the search index stalls for two hours while borrowing keeps working on the leader. What do members see when they search, and how do you catch the index up?",
+    "The library adds an AI assistant that reserves and renews books for members by chat. What may it do without asking, how do you cap its actions, and how would you switch it off?"
+  ],
+  "train-booking": [
+    "Booking now opens nationwide at once: 50 million people in five minutes, with searches 50 times that. Is sharding by train and day still enough, and which component fails first?",
+    "The region holding the seat shards fails at 10:02, with thousands of seats in the 8-minute held state and payments in flight. What may you lose, and what does a traveller who just paid see?",
+    "The railway adds group bookings: up to six travellers seated together, or none at all. What does that do to your single-row atomic hold and to the hot Friday express shard?"
+  ],
+  "ride-locations": [
+    "The app goes global: 30 million drivers sending 7.5 million location writes a second, and 2 million rider searches a second. What breaks first in the in-memory cell servers and the LSM trail store?",
+    "The whole region serving one city fails during the evening rush. Positions are disposable, but trips in progress are not. Which data must already live elsewhere, and how quickly can matching resume?",
+    "A new privacy law says a driver's exact trail may be kept only 30 days and never leave the country. What changes in your LSM trail store, your copies in other zones and your receipts?"
+  ],
+  "food-orders": [
+    "A new-year promotion pushes dinner peak to 300,000 orders a minute, each customer holding an SSE stream. What gives first: the order transaction, the OrderPlaced topic, the matching queue or the live connections?",
+    "The order service can write orders but cannot reach the payment provider for ten minutes. Do you accept orders without a payment hold? What do the customer and the restaurant see meanwhile?",
+    "An AI agent now reassigns couriers and issues refunds automatically when deliveries run late. What limits, approvals and kill switch would you build, and how would you notice it making things worse?"
+  ],
+  "course-videos": [
+    "A university partnership multiplies lecture uploads a hundredfold overnight. With 60 chunk jobs per lecture and workers scaling on queue age, what breaks first, and what do mentors notice?",
+    "The region holding original uploads and transcoded segments is down for six hours, though edges still cache popular segments. What can learners watch, what can mentors upload, and what should have been replicated?",
+    "Finance asks you to halve the video bill. Five qualities per lecture, CDN delivery and storing every 4 GB original are the biggest costs. Which would you cut, and what do learners on trains lose?"
+  ],
+  "payments": [
+    "Premium launches worldwide and checkout peaks at 50,000 payments a second. Does one database with a synchronous follower still hold, and how would you partition payments without weakening the conditional state update?",
+    "A whole region fails, taking both zones and the synchronous follower with it. How many minutes of payments could you lose, and would you run billing active in two regions or keep a standby?",
+    "Support now uses an AI agent that can issue refunds and extend Premium. Which spending limits, human approvals and audit trail would you insist on, and how do you stop it mid-incident?"
+  ],
+  "marketplace-checkout": [
+    "Exam season multiplies checkouts a hundredfold. Which buckles first: the orchestrator saving state after every step, the registry handling heartbeats, or Payments behind its 2-second timeout and circuit breaker?",
+    "Payments charges the buyer, then a partition cuts it off from the orchestrator before the reply arrives, and Shipping later fails. How does the saga decide whether to refund, and what does the buyer see?",
+    "Buyers can now check out books from three different sellers at once, all or nothing. How does your three-step saga change, and what happens when the third seller's reservation fails?"
+  ],
+  "school-sso": [
+    "The whole state adopts it: 4,000 schools and 6 million students signing in at 9:00 on exam day. What happens to the district identity provider, refresh-token revocation and the 60-second permission cache?",
+    "The district identity provider is unreachable for two hours on exam morning, while signed-in students still hold 15-minute tokens. What keeps working, what stops, and would you let anyone in without it?",
+    "Teachers want an AI marking assistant that reads submissions and writes grades across their classes. Whose identity does it act under, what can it change without the teacher, and how is it stopped?"
+  ],
+  "algoverse-capstone": [
+    "AlgoVerse reaches a billion monthly learners: 300,000 requests a second at peak and 400 million code runs a day. Which box on your map hits a wall first, and how does the design change?",
+    "Everything runs in two zones of one region, and the region itself fails during a weekly contest. What do you lose, how long until learners are back, and is a second region worth its cost?",
+    "AlgoVerse adds an AI tutor that can run learners' code, edit their solutions and award XP. Explain why it won't swamp the grader queue or a live contest, and where its kill switch sits."
+  ],
+  "cricket-scores": [
+    "In the last over, 400 million phones refresh every second: 400 million requests a second for a 60-byte answer. What breaks first, and is polling still the right model at that size?",
+    "The link between your Mumbai servers and fans abroad is cut for five minutes during the last over. Overseas copies can still answer. What should those fans see, and how do they know it is stale?",
+    "Betting syndicates scrape your score feed to act on each ball before broadcasts catch up, sending millions of requests. Do you block them, slow them, or delay the score for everyone? Who decides?"
+  ],
+  "breaking-news": [
+    "A world-shaking story brings 10 million readers in two minutes, around 170,000 page views a second, plus a live blog updated every 10 seconds. Do a 30-second edge TTL and one origin shield still protect the origin?",
+    "Ten minutes into the story, the region hosting the origin, database and shield fails. Edges hold 30-second copies. What do readers see once those expire, and how would newsroom editors keep publishing?",
+    "Attackers request the article with random query strings, so every view misses the CDN and lands on the origin. How do you protect the origin without breaking legitimate shared links?"
+  ],
+  "festival-grocery": [
+    "The app goes nationwide and festival eve brings 100 times today's orders, with millions chasing the same morning slots. What fails first: the shared cart store, the slot database or the six-server plan?",
+    "At 7 p.m. a partition cuts app servers in one zone off from the shared cart store, though they still reach the slot database. What do shoppers see, and do you let them check out?",
+    "Festival eves come six times a year. Finance wants the cost of capacity the rest of the year cut in half. How would you change pre-scaling, the cart store and the catalogue cache without risking the next eve?"
+  ],
+  "hospital-appointments": [
+    "A state health network brings 4,000 doctors and a million bookings a week onto the system, with a 9:00 rush for same-day slots. What happens to your single leader and its unique constraint?",
+    "A hospital's link to the central booking database drops for an hour while the front desk keeps receiving walk-ins. Should the desk book locally, and how do you avoid two patients in one slot afterwards?",
+    "An AI phone agent now books, moves and cancels appointments for callers. What may it do without a human, how do you stop it cancelling the wrong patient, and who can switch it off?"
+  ],
+  "bank-ledger": [
+    "The bank grows to 10 million transfers a second across 50 million accounts, far beyond one three-node consensus group. How do you split the ledger, and what happens to a transfer between two splits?",
+    "All three consensus nodes sit in one region, and that region is lost. What does 'confirmed on a majority' promise now, and where would you place nodes so a region loss loses nothing, at what latency?",
+    "A regulator rules that one country's customers' entries must stay in that country, yet those customers transfer money across the border daily. How do paired entries and the zero-sum check work across two ledgers?"
+  ],
+  "kv-store": [
+    "Traffic grows to 10 million writes a second across 2,000 nodes. What happens to virtual nodes, hinted handoff and hash-tree repair at that size, and which becomes your operational headache first?",
+    "Your ring spans two regions and the link between them fails. Sessions use W = 2 and R = 2. Which writes succeed on each side, what do users notice, and how are conflicting versions merged later?",
+    "Storage spending must halve. Would you drop to two copies, move cold SSTables to object storage, or compress harder? What does each choice do to your quorums and read latency?"
+  ],
+  "live-auction": [
+    "A celebrity charity auction draws 2 million watchers and 80,000 bids in its last 30 seconds. What happens to a single ordered queue and worker per auction, and to pushing every price to every screen?",
+    "In the final 30 seconds, gateways in one region lose contact with the auction service while bidders there keep clicking. What do those bidders see, and is it fair to close the auction on time?",
+    "Sellers run bots that bid up their own items through dozens of accounts. How would you detect and stop shill bidding during the countdown without slowing honest last-second bids?"
+  ],
+  "whiteboard": [
+    "A school network runs one live lesson board for 3,000 students, alongside a million other boards. What breaks first: the per-board pub/sub channel, the cost of merging edits, or the stroke log?",
+    "The region storing board logs and snapshots is lost, but every connected client still holds its local copy of the board. What can you recover, and how much drawing are you willing to lose?",
+    "An AI assistant now joins boards and can tidy, redraw or delete shapes for the teacher. How do you limit what it touches, undo its changes, and stop it mid-lesson if it misbehaves?"
+  ],
+  "public-api": [
+    "Ten thousand partners now call the API at a combined 5 million requests a second. Can every gateway still consult one shared token-bucket store on every request, and what would you change?",
+    "The shared rate-limit store becomes unreachable from one region's gateways. Do they fail open and risk abuse, or fail closed and reject paying partners? Defend your choice and what developers see.",
+    "Most callers are now AI agents that retry aggressively and explore every endpoint. What changes in your limits, error responses and cursors so they behave well, and how do you cut one off safely?"
+  ],
+  "status-page": [
+    "A huge outage sends 20 million people to the status page in five minutes, while probes now watch 500 components. What strains first: the edges, the 30-second JSON, or the path from probe to page?",
+    "A partition cuts your probes on one continent off from AlgoVerse, while users there reach it fine. The page turns red for everyone. How should probes vote, and what should users see?",
+    "An AI agent now drafts and posts incident updates from alerts. What may it publish on its own, what needs the on-call engineer, and how do you stop it declaring 'resolved' too early?"
+  ],
+  "clickstream": [
+    "Events grow a hundredfold to 30 billion a day, about 350,000 a second, with launch peaks ten times higher. What breaks first: collectors, stream partitions, the windowed processor or the nightly batch window?",
+    "The region running the event stream fails for three hours while browsers keep batching. How much data may you lose, where do events wait meanwhile, and how do the live and nightly numbers reconcile?",
+    "A learner asks for every event about them to be erased within 30 days, but your hourly files in object storage are compressed and immutable. How do you comply without rewriting years of history?"
+  ],
+  "health-records": [
+    "The portal goes national: 100 times the patients, labs uploading 2,000 results a second, and every read checked by the central policy and written to the audit log. Which becomes your bottleneck?",
+    "The region holding the records, their synchronous follower and the key service fails. Encrypted backups sit in another region. What can you actually decrypt and restore, and how long do clinics wait?",
+    "Clinicians want an AI assistant that summarises a patient's full history before each visit. Under whose access does it read, how is each read audited, and what keeps it inside the care relationship?"
+  ],
+  "course-registration": [
+    "A state-wide portal now opens registration for 3 million students at 9:00, about 250,000 requests a second. Do precomputed prerequisites and more servers still work, or does the 200-connection database need rethinking?",
+    "At 9:01 the data centre hosting the registration database loses power. How many seat grabs can you afford to lose, and what does a student who just pressed confirm see?",
+    "Students now use AI agents that register for them at 9:00:00 and retry every second until a seat opens. How does that change your 2,500 a second estimate, and what limits would you set?"
+  ],
+  "docs-site": [
+    "The project becomes essential: 5 million readers a day, 30,000 pages across 40 versions and 20 languages. What happens to build times, the single JSON search index and edge hit rates?",
+    "The Frankfurt origin is lost for a whole day. Popular pages stay cached, but rarely read pages expire after five minutes. What do readers see, and how would you make the origin itself disposable?",
+    "AI coding assistants now fetch the docs millions of times a day, mostly obscure pages that miss the cache. Would you serve them differently, charge them or block them, and how do you tell them apart?"
+  ],
+  "game-launch": [
+    "A global hit brings 200 million players in a day and 60 PB of downloads. Beyond the CDN, what breaks first in sign-in, saving progress and the 20-server warm floor?",
+    "The region hosting the progress database fails at midnight in the biggest time zone, while players' signed tokens remain valid. What do they see, how much progress may you lose, and how do you fail over?",
+    "Cheaters edit local saves and replay signed requests to claim coins and climb rankings. Which checks move to the server, and what does that cost your stateless design?"
+  ],
+  "photo-backup": [
+    "The app reaches 500 million users uploading about 12 PB of new photos a day. What changes in your metadata shards, the per-user hash lookup and the cost of keeping every photo forever?",
+    "A partition in one region separates the metadata shards from object storage: uploads land, but their rows can't be written. What does the timeline show, and how do you avoid orphaned or lost photos?",
+    "A user closes their account and asks for every copy of their photos to be gone within 30 days, including replicas and nightly backups. How does a keep-forever design honour that?"
+  ],
+  "warehouse-inventory": [
+    "A flash sale brings 100 times normal traffic, and 40% of orders target the one warehouse near the biggest city. Sharding by warehouse now concentrates the hottest stock on one shard. What do you change?",
+    "The region holding half the warehouse shards fails mid-sale, with confirmed reservations not yet shipped. What could be lost, and do you keep selling that stock from the surviving warehouses?",
+    "An AI agent now moves stock between warehouses and reorders from suppliers automatically. What caps, approvals and kill switch would you give it, and how would you notice it draining a warehouse?"
+  ],
+  "saas-tenants": [
+    "You now host a million tenants and 300 giants. What happens to the directory, the consistent-hash ring and tenant moves when giants grow faster than you can give each a shard of its own?",
+    "Midway through moving a fast-growing tenant, a partition cuts the old shard off from the directory. Writes could land in either place. How do you make sure none are lost or applied twice?",
+    "Tenants can now run AI agents with API access that bulk-edit thousands of tasks a minute. How do you stop one tenant's agent becoming the next noisy neighbour, and who can stop it?"
+  ],
+  "multiplayer-quiz": [
+    "A televised final now has 5 million players answering in the same 10-second window, not 5,000. What breaks first: the four gateways, the game channel, or the single leaderboard sorted set?",
+    "Players are spread over two regions and the link between them partitions mid-round. Whose clock scores the answers, and what do players on the far side of the cut see?",
+    "Some players run scripts that read each question and answer within 50 ms. How would you spot and handle bots without punishing genuinely quick humans?"
+  ],
+  "push-notifications": [
+    "The app grows to 5 billion notifications a day, and marketing wants the 30 M flash-sale send done in one minute instead of eight. Which gives way first: the sent-id records, the queue, or the push services' limits?",
+    "The region running the notification service and its sent-id records fails four minutes into the noon sale. How do you resume elsewhere without notifying the 15 million already reached a second time?",
+    "Marketing hands an AI agent access to POST /notifications so it can run campaigns itself. What limits, approvals and kill switch stop it messaging 50 million phones by mistake?"
+  ],
+  "sms-otp": [
+    "Sign-ins grow to 200 million codes a day, with salary-day peaks near 10,000 a second. Which fails first: the send queue, the per-provider success tracking, or the providers' own throughput caps?",
+    "The region holding the code store fails with its last two minutes of codes unreplicated. Do pending codes still work after failover, and what does a customer halfway through signing in experience?",
+    "A new rule says codes for one country's customers may only be sent through providers based in that country, and only one such provider exists. How does your failover design change?"
+  ],
+  "travel-saga": [
+    "A holiday sale pushes bookings to 20,000 trips a second, but the hotel partner accepts only 500 calls a second. What happens to the saga queue and to customers' payment holds?",
+    "The region holding the saga log fails after the flight is booked but before the log records it. After failover, how does the saga find out what really happened at each partner?",
+    "An AI travel agent now books trips for customers and sometimes changes its mind mid-saga. Which steps need a human approval, and how would you cap the cancellation fees it can run up?"
+  ],
+  "fraud-detection": [
+    "The network grows to 500,000 payments a second with the same 100 ms budget. Which part breaks first: the stream job's per-card counts, the 2 ms feature store lookup, or the scorer fleet?",
+    "A partition separates scorers in one region from the stream job feeding live counts in another. Do you score on stale features, fail open or fail closed, and for which amounts?",
+    "A regulator now demands that every decline can be explained to the cardholder, and that card data never leaves its home country. How do the model, the feature store and PaymentScored events change?"
+  ],
+  "file-sharing": [
+    "One 4 GB video link spreads widely and draws 2 million download requests an hour. What happens to the share-row checks, the key service and the CDN's signature checks?",
+    "The region hosting the share rows and the key service fails. Should signed URLs already handed out keep working, and how do you guarantee revoked links stay revoked after failover?",
+    "Studio staff let an AI assistant organise folders and create client share links. What stops it turning a confidential folder into an 'anyone with the link' share, and how would you audit what it did?"
+  ],
+  "zero-downtime-migration": [
+    "The table now holds 40 billion rows over 64 shards. At 5,000 rows a batch with the 5-second lag pause, the backfill would take months. How would you redesign it?",
+    "Midway through the backfill, the primary's zone fails and a replica 5 seconds behind is promoted. Which rows could now have first_name and last_name out of step with full_name, and how do you find them?",
+    "An AI agent offers to run the whole expand, migrate, contract sequence by itself across 200 tables. Which steps would you let it do unattended, and which need a human to approve?"
+  ],
+  "election-night": [
+    "A national vote draws a billion viewers refreshing every 10 seconds, about 100 million requests a second. Is building one file a second still enough, and where does the design strain first?",
+    "The region running the once-a-second build job fails at 10 pm while the edges stay up. What do readers see, how stale may the totals get, and how fast must another region take over?",
+    "An attacker tampers with the feed into the count database and injects false totals for a close seat. How would you stop wrong numbers reaching 40 million readers within one build cycle?"
+  ],
+  "coding-contest": [
+    "A global contest brings 5 million programmers and around 1,000 submissions a second at peak. Do 40 judges simply become 4,000, and what happens to the 10-second scoreboard cache?",
+    "Judges run in two zones, and a partition cuts one zone off from the submissions database for ten minutes. Which verdicts can you trust, and what do contestants see on the scoreboard meanwhile?",
+    "Contestants can now paste problems into AI assistants that solve them in seconds. What would you change in the rules or the judging pipeline, and what does each change cost in fairness?"
+  ],
+  "chat-history": [
+    "Traffic grows to 500 billion messages a day, roughly 6 million writes a second. What happens to the 10-bit machine number in each id, and to compaction on the busiest LSM shards?",
+    "A zone partition leaves one copy of a shard on one side and two on the other. Which side keeps accepting writes, and what does a user whose phone reaches only the single copy see?",
+    "A new law says messages between residents of one country must be stored only inside that country, yet group chats mix countries. How does sharding by conversation cope with that?"
+  ],
+  "iot-sensors": [
+    "The platform signs up 1,000 factories, so 10 million sensors now report every second. What changes in ingest, in the (sensor, hour) index, and in the cost of keeping 30 days of per-second data?",
+    "A factory's internet link drops for 36 hours while the on-site replica keeps dashboards running. How does the cloud copy catch up afterwards, and what happens if the on-site disk fills first?",
+    "An AI agent watching vibration readings may now shut down presses it predicts will fail. What limits, approvals and kill switch would you place between its decision and the machine?"
+  ],
+  "order-webhooks": [
+    "Merchants grow to 10 million and orders to a million events a second. Does one queue per merchant still work, and how do senders avoid wasting their time on endpoints that are dead?",
+    "The region holding pending and parked events fails with 30 seconds of events unreplicated. Could merchants miss an order.paid event, and how would they even know what to ask you to replay?",
+    "A merchant registers a webhook URL that points at an internal address inside your own network. What stops your senders being turned into a tool for attacking your own services?"
+  ],
+  "support-tickets": [
+    "After a merger the desk has 80,000 agents and 6 million contacts a day. Does one relational database still hold every ticket, and how do the team queues and live presence scale?",
+    "A partition cuts agents in one country off from the primary database while chats keep arriving. Should they keep replying from a local copy, and how do you prevent two conflicting answers?",
+    "Customers in one region may now demand that every ticket, message and attachment about them be erased within 30 days. How do you remove it from the database, file storage, indexes and event history?"
+  ],
+  "login-attack": [
+    "The next attack comes from 2 million residential addresses at 400,000 attempts a second, each address trying only once. Which of your three layers of limits still helps, and what breaks?",
+    "The shared counter cache becomes unreachable from half the sign-in servers in the middle of an attack. Do those servers fail open, fail closed or count locally, and what do real customers notice?",
+    "The security team wants an AI agent that reads the dashboards and blocks address ranges at the load balancer on its own. What limits and kill switch stop it locking out a whole country?"
+  ],
+  "monolith-split": [
+    "Two years on there are 300 services and 100 times the traffic. Which becomes the bottleneck first: the service registry, the gateway, or the volume of trace data, and what would you change?",
+    "A partition cuts the monolith off from the event bus for an hour while ReviewAdded events pile up. What ratings do product pages show, and what happens when the link recovers?",
+    "Finance says running the new services has doubled the infrastructure bill and wants it halved. Which split-out services would you merge back, and how would you decide?"
+  ],
+  "recommendations": [
+    "The app grows to 800 million readers, and bulk-loading 200 candidates each into the key-value store now takes longer than a day. How do you change the batch job and the store?",
+    "The region holding the key-value store fails just after the morning bulk load. Do you fail over to yesterday's lists, show 'Popular this week', or rebuild, and how quickly?",
+    "A rule now forbids using reading history for suggestions without an opt-in, and requires deleting it within 7 days of opting out. What changes in the batch job, the stream job and the store?"
+  ],
+  "password-manager": [
+    "The service grows to 200 million users, each with six devices syncing every few minutes. Where does sync load concentrate, and how do you avoid shipping whole encrypted vaults on every change?",
+    "A region fails and the last 10 minutes of synced changes are lost. Since the server cannot read vaults, how do devices notice and restore what is missing, and who decides which copy is right?",
+    "Users want an AI agent that signs in to websites for them using vault passwords. How would you give it access without breaking the promise that the company can never read a vault?"
+  ],
+  "api-keys": [
+    "Traffic grows to 5 million requests a second across 20 regions. How do you enforce a 100,000-a-month quota per key accurately when every region counts on its own?",
+    "A partition cuts one region off from the keys database for two hours. Should its gateway keep trusting cached keys beyond 60 seconds, and what happens to a key revoked during the cut?",
+    "Developers now hand their keys to AI agents that call the routing API on their own. What scopes, spending caps and kill switch would stop one looping agent running up an enormous bill?"
+  ],
+  "daily-deploys": [
+    "The company grows to 3,000 developers merging 2,000 changes a day into one app. Can each change still get its own 5%, 25%, 100% canary, or what has to change?",
+    "You deploy to three regions, and one loses contact with the pipeline while sitting at a 25% canary. What should that region do on its own, and how do you avoid a half-rolled-out state?",
+    "AI coding agents now open and merge 500 changes a day through this pipeline. What extra gates, limits or kill switch would keep them from taking bookings down?"
+  ],
+  "video-platform": [
+    "Views grow to 100 billion a day, about 5 exabytes served. What breaks first: CDN capacity, the view-event stream, or one video's shard when it takes 5 million page loads a second?",
+    "A whole region holding a third of the metadata shards fails. Which videos keep playing from the CDN, what happens to uploads in progress, and how much comment data are you willing to lose?",
+    "An AI moderation agent may now remove videos and suspend channels by itself. What limits, appeals and kill switch stop it taking down thousands of legitimate creators in an hour?"
+  ],
+  "cyclone-warning": [
+    "A cyclone threatens three states at once: 120 million people and about 1.3 million requests a second. Do 38 precomputed files per state still work, and where does the load land first?",
+    "The data centre that builds the warning files loses power in the storm. How do warnings keep updating every 15 minutes from elsewhere, and what if two sites publish different alert levels?",
+    "Fake warnings copying your app's format spread on social media and send people to the wrong shelters. How would you let anyone check that a warning genuinely came from you?"
+  ],
+  "podcast-hit": [
+    "The host grows to 200,000 shows, and one hit reaches 300 million downloads in a week. What happens to the CDN bill, the feed checks reaching the origin, and the two small servers?",
+    "The single region holding object storage fails just as a new hit episode is released. Which listeners still get it from edge caches, and what do apps polling the feed see?",
+    "CDN costs for hit episodes are now the host's biggest expense and must be halved without slowing downloads. Which levers would you pull, and what would creators or listeners notice?"
+  ],
+  "product-catalogue": [
+    "The store grows to 200 million products and a million listing requests a second during a festival sale. Do two replicas and the 60-second page cache hold up, and what gives way first?",
+    "A partition leaves the replicas 10 minutes behind while sellers keep changing prices and stock on the primary. What do shoppers see on listings, and what must checkout still guarantee?",
+    "Sellers can let an AI agent reprice their products every minute. What limits would you set, how does it affect page-cache invalidation, and how do you stop a laptop listed at a tenth of its price?"
+  ],
+  "game-leaderboard": [
+    "A launch event pushes 800,000 score updates a second into the global board. What happens to the single sorted set, and how would you still give any player their exact rank?",
+    "The region holding the in-memory boards fails on Sunday night, an hour before the weekly reset and reward payout. What do players see, and how do you pay rewards fairly?",
+    "Memory for 30 million players across the global, regional and league boards is now the biggest bill. How would you cut it in half while still telling every player their rank?"
+  ],
+  "feature-flags": [
+    "The company grows to 30,000 services across 10 regions. Can one three-node consensus store still stream every change within two seconds, and what would you change first?",
+    "The region hosting all three nodes of the flag store fails during an incident where you urgently need the kill switch. How do engineers flip it, and what keeps flags consistent afterwards?",
+    "An AI agent watching error rates is allowed to flip kill switches automatically. Which flags may it touch, how often, and what stops it switching off a dozen features at 3 am?"
+  ],
+  "stock-ticker": [
+    "A hundred million users open the app at 9:15, each watching 20 shares. What breaks first: the number of gateways, fan-out on the most popular share topics, or the reconnect storm?",
+    "A partition cuts half the gateways off from the ingest topics while their WebSockets stay open. Should those screens show stale prices, a warning, or nothing, and how would users know?",
+    "A regulator requires free users to see prices delayed by 15 minutes while paying users see them live. How do the topics, the throttling and the chart caches change?"
+  ],
+  "report-exports": [
+    "Month-end now brings 40,000 accountants exporting at once instead of 400. With 10 workers, 2 exports per company and one ledger replica, what breaks first and how does the design change?",
+    "The region holding the export queue and file storage goes dark with 3,000 jobs queued and 500 download links already emailed. What do users see, and what must you rebuild elsewhere?",
+    "An AI assistant can now trigger exports on users' behalf and summarise them. What stops it requesting thousands of full-year exports, and who may it share the signed download links with?"
+  ],
+  "multi-region-reads": [
+    "Traffic grows 100×, to 2 million searches and 20,000 bookings a second, with every write still going to one Mumbai primary. Which component breaks first, and how would you split write ownership?",
+    "Frankfurt was promoted after Mumbai failed. An hour later Mumbai returns holding 4 seconds of bookings Frankfurt never saw, two of which sold rooms again. How do you reconcile, and what do those guests hear?",
+    "A new rule says European customers' booking and passport data must never leave the EU, yet every write goes to Mumbai today. How do your write path and replication change?"
+  ],
+  "order-fulfilment": [
+    "A festival sale takes orders from 18,240 a day to 2 million an hour. Where do the outbox relay, the event bus and the order tracker strain first, and how would you partition them?",
+    "The event bus is split across two zones for 20 minutes: Payments keeps charging while Warehouse hears nothing. What must stay consistent, and what does the customer see when the partition heals?",
+    "An AI agent now handles complaints and can cancel orders, issue refunds and rebook couriers by publishing events. What limits, approvals and kill switch would you put around it?"
+  ],
+  "exam-proctoring": [
+    "The certification goes global: 4 million candidates in one sitting, each uploading 5-second chunks. What happens to signed URL issuance, the key service and storage writes, and which gives way first?",
+    "The storage region fails 70 minutes into the 2-hour exam while chunks are still arriving. Where do candidates' chunks go, how much recording can you afford to lose, and does the exam continue?",
+    "A new law says one country's candidates must have recordings stored, encrypted and reviewed only inside that country. How do the key service, storage and the review queue change?"
+  ],
+  "banking-sessions": [
+    "Users grow from 9 million to 900 million, each refreshing every 10 minutes, and revocations reach 50,000 an hour. What happens to the in-memory revocation list and its 30-second refresh at the gateway?",
+    "Gateways in one region lose contact with the auth service and the revocation list for 15 minutes. Do you keep honouring access tokens, block transfers, or fail closed, and what do customers see?",
+    "Customers can now let an AI assistant pay bills and move money for them. How would you issue it a token, cap what it can do, apply step-up, and switch it off instantly?"
+  ],
+  "mobile-old-versions": [
+    "The app now has 400 versions in use and the server deploys 100 times a day. Contract tests that took 2 minutes for 40 versions would take 20. What do you change?",
+    "A region failure moves all traffic to a second region still running yesterday's server build. Which app versions might break, and how do your contract tests and version dashboard guide the decision?",
+    "An AI coding agent now opens and merges API changes on its own. Which rules, approvals and contract checks keep it from breaking version 7.3 for millions of users?"
+  ],
+  "messaging-app": [
+    "Daily users grow from 200 million to 2 billion and evening peaks reach 3 million messages a second. What breaks first among gateways, the session registry, chat shards and inbox storage?",
+    "Two regions are partitioned for 10 minutes while members of one 500-person group keep posting on both sides. How do per-chat sequence numbers behave, and what do users see afterwards?",
+    "A regulator demands that the service detect illegal content, yet the company cannot read messages. What could you change in the design, and what does each option cost in privacy?"
+  ],
+  "tax-deadline": [
+    "A national reform puts 300 million filers on one portal and the final hour reaches 30,000 submissions a second. Using Little's law, which part of 'accept fast, check later' fails first?",
+    "The region storing returns fails at 11:40 pm on deadline night. How many acknowledged returns can you afford to lose, how quickly must filing resume, and how do you prove who filed on time?",
+    "Tax advisers start using AI agents that each file thousands of returns, retrying aggressively near midnight. How do you tell them apart from people, limit them fairly, and stop a runaway agent?"
+  ],
+  "webinar-signup": [
+    "A global launch brings 20 million sign-ups in ten minutes, about 33,000 a second, all decrementing one seat counter. What breaks first, and how would you split the counter without overselling?",
+    "A partition cuts half the sign-up servers off from the in-memory seat counter for two minutes. Do those servers refuse sign-ups or accept them, and what happens if seats oversell?",
+    "Bots register 150,000 fake emails in the first minute, taking almost every seat. Beyond the anti-bot token, how would you protect seats without slowing real people down?"
+  ],
+  "job-scheduler": [
+    "Jobs grow from 12,000 to 12 million, with a million due at 00:00 on the 1st. Can one leader still fire them all, and how would you split scheduling while keeping each run exactly once?",
+    "A partition separates Scheduler A from the coordination store's majority, yet A can still reach the job runners. Walk through what A, B and the runners do, and which jobs could run late.",
+    "Teams now let an AI agent create and edit scheduled jobs from plain-English requests. What limits, approvals and kill switch stop it scheduling a billing job every minute instead of every month?"
+  ],
+  "shopping-list": [
+    "The app grows to 100 million households, and some offices share one list among 5,000 people editing at lunchtime. What happens to the change log, the document size and push fan-out?",
+    "A whole region is lost, including the second-zone replica, and the latest backup is six hours old. How do you rebuild lists from the phones' copies without resurrecting ticked or deleted items?",
+    "The product team wants a budget on each list: spending must never exceed ₹10,000, even when two phones add items offline. How does choosing availability clash with this, and what would you do?"
+  ],
+  "legal-documents": [
+    "After a merger the firm holds 4 billion documents, 30 PB, with full-text search across all of them. Which part strains first: the records database, its indexes, content hashing or the search index?",
+    "Ransomware corrupts the primary region's records database, and the standby replicates the damage within seconds. How do you recover, how much work could be lost, and what protects the files themselves?",
+    "Lawyers want an AI assistant that reads case files and drafts summaries. How do you stop it seeing documents from cases a lawyer isn't on, and what would you record about its access?"
+  ],
+  "newsletter": [
+    "Subscribers grow to 500 million and the issue must still land within an hour, about 140,000 emails a second. What breaks first: rendering, the sent-id records, or the provider's 20 calls a second?",
+    "Halfway through the send, workers lose contact with the store that records sent message ids but can still reach the email provider. Do they keep sending or stop, and what does each choice risk?",
+    "An AI model now writes every reader's 'stories for you' section. How do you keep 5 million generated emails on time and safe, and what stops one bad output reaching everyone?"
+  ],
+  "search-dependency": [
+    "Search grows from 3,000 to 300,000 queries a second, each making a batched pricing call for 24 products. What happens to pricing, the 5-minute price cache and the circuit breaker?",
+    "The region hosting both pricing zones fails entirely, and the price cache in the surviving region is cold. What does search show, and what must checkout do before charging anyone?",
+    "Scrapers start making up 40% of search traffic to harvest member prices. How do you protect pricing and the price cache without hurting real shoppers or members?"
+  ],
+  "oncall-alerts": [
+    "The company grows to 5,000 services and 2 million metric series, and one network fault fires 50,000 alerts in a minute. Can the alert queue and router still group that into one page in time?",
+    "A partition separates the heartbeat checker's region from the alert pipeline, though both are healthy. How do you avoid paging everyone by SMS, and how would you tell this apart from real silence?",
+    "An AI agent now receives pages first and may restart services, roll back deploys or scale clusters at 3 am. What limits, approvals and kill switch keep it from making an incident worse?"
+  ],
+  "service-mesh": [
+    "The platform grows from 50 services to 5,000 handling 10 million calls a second. What strains first: the registry, certificate rotation, control-plane policy pushes or tracing volume?",
+    "The mesh control plane is cut off from half the sidecar proxies for an hour, and certificates are short-lived. What keeps working, what fails and when, and how should the proxies behave?",
+    "An AI agent that calls internal services now needs a mesh identity. How would you scope which services it may call, cap its traffic, and cut it off without touching anything else?"
+  ],
+  "data-warehouse": [
+    "The retailer grows to 200 billion sales rows from 1,200 source systems. Can the 1 am to 7 am window still hold, and which stage of extract, load and transform gives out first?",
+    "The region holding the column warehouse is lost at 5 am on the last day of the financial year. How much data can you afford to lose, and how fast can finance get trustworthy numbers again?",
+    "A customer asks to be forgotten, but their sales rows sit in dated staging partitions and the warehouse for seven years. How do you honour it without breaking re-runnable loads or totals?"
+  ],
+  "admin-roles": [
+    "The product grows from 8,000 companies to 800,000, including one tenant with 2 million employees. What happens to tenant shards, per-action permission checks and the audit log?",
+    "The access-grants service is unreachable from one region for 20 minutes during a customer's payroll emergency. Do support grants fail open or closed, and how do existing grants still expire?",
+    "Support wants an AI agent that investigates tickets inside customer tenants. How would grants, roles, customer approval and the audit log apply to it, and how would you stop it instantly?"
+  ],
+  "risky-launch": [
+    "Checkout reaches 1 million orders a second, and shadow mode calls both pricing engines for each. What does that cost, and how would you sample comparisons without losing confidence in the result?",
+    "A partition stops flag pushes reaching checkout servers in one zone just as a guardrail switches the new engine off. What do those servers do, and how long could customers be overcharged?",
+    "An AI agent now runs the rollout itself, reading the dashboards and raising the percentage from 1% to 100%. What limits and human approvals would you set, and who can override it?"
+  ],
+  "maps-navigation": [
+    "Peak navigating drivers grow from 2 million to 200 million, sending 40 million pings a second. What breaks first: location stream partitions by cell, the live traffic job, or rerouting pushes?",
+    "The two routing regions are partitioned for 30 minutes and only one still receives the ping stream. Which routes and arrival times can you trust, and what do drivers on each side see?",
+    "A few hundred phones send fake pings to show a jam on a quiet street, diverting traffic elsewhere. How would you detect and resist this without delaying real jams beyond two minutes?"
+  ],
+  "photo-contest": [
+    "The contest goes worldwide: 10 million entrants upload on the last evening and voting peaks at 100,000 votes a second. What breaks first, and how do upload links and vote counting change?",
+    "The storage region fails two hours before entries close, with 30,000 uploads in progress. How do you protect entries already made, and is extending the deadline fair to everyone?",
+    "One finalist's supporters use a bot farm to cast 200,000 votes in an hour. How would you detect it, which votes would you count, and how do you defend the result publicly?"
+  ],
+  "restaurant-reviews": [
+    "The guide expands to 50 cities: 300 million page views and 1.5 million reviews a day. With per-restaurant invalidation and a 10-minute page cache, what strains first and what would you change?",
+    "The page cache becomes unreachable from one zone for 15 minutes on a Friday evening, so every request falls through to the Reviews DB. What protects the database, and what do diners see?",
+    "Machine-generated fake reviews start arriving at 5,000 an hour to boost certain restaurants. How do you slow them down while genuine reviewers still see their review within a minute?"
+  ],
+  "hotel-rooms": [
+    "Searches grow 100× to 3 million a second before a holiday, and one 2,000-room resort gets 5,000 booking attempts a second on its shard. What breaks first, and how do you fix it?",
+    "A whole region holding inventory shards is lost, and replicas elsewhere are 5 seconds behind. Which bookings might be lost or sold twice, and how do you reconcile with guests already confirmed?",
+    "AI travel agents now place temporary holds on rooms while planning trips, thousands at a time, and cancel most of them. What limits, expiry and charges would you put on holds?"
+  ],
+  "nearby-search": [
+    "Listings grow to 300 million and searches to 1 million a second, with some city-centre cells holding 20,000 places. Which breaks first: the 1 km cell size, the region shards or the cell cache?",
+    "Region shard 2 becomes unreachable from the search API on a public holiday evening. What do users inside that region and near its boundary see, and what should the app tell them?",
+    "A new privacy rule says users' precise locations must never leave the phone or be stored. How could search still find the nearest open pharmacy, and what does the cell cache lose?"
+  ],
+  "ride-trip": [
+    "A city festival brings 2 million ride requests in an hour and 500,000 drivers pushing positions every few seconds. Which strains first: the Trips DB, the live gateway or trip events?",
+    "Mid-trip, the driver's phone is cut off from the trip service for 20 minutes but keeps navigating. How does the trip complete, what does the rider see, and how is the fare decided?",
+    "An AI dispatcher now reassigns drivers and cancels trips to shorten waiting times. Which state transitions may it trigger, which need approval, and how do you stop it during a meltdown?"
+  ],
+  "mobile-gateway": [
+    "Flash sales push app launches to 2 million a second, each fanning out to nine services: 18 million internal calls. Which service gives way first, and how does the gateway design change?",
+    "A partition cuts the gateway off from Cart and Orders in one zone while the shared-section cache still answers. What does the home screen show, and which sections must never appear stale?",
+    "Finance asks you to halve the gateway's running cost while launches keep growing. Which of the nine calls would you cache longer, drop or move to the phone, and what gets worse?"
+  ],
+  "streaming-outage": [
+    "The final now streams to 800 million viewers at 3 Mbit/s, about 2.4 Pbit/s. Which gives way first: the CDN edges, the two origins or the player metrics pipeline?",
+    "Region A is not down but partitioned from half the CDN edges, so some edges serve from B while others stay on A. What could viewers notice if the two encoders drift?",
+    "Finance wants to stop paying for region B's encoders between big matches. How would you halve the standby pipeline's cost and still survive losing a region during a final?"
+  ],
+  "tax-service": [
+    "Checkouts grow from 400 a minute to 40,000, but the provider's contract stays at 50 calls a second. With the 15-minute cache and estimate fallback, what breaks first?",
+    "A network partition cuts half your checkout servers off from the shared rate limiter. How should those servers treat calls to the tax provider, and what do shoppers see?",
+    "A new rule says estimated tax may never be charged: every order must use the provider's exact figure. What happens to checkout when the provider is down for an hour?"
+  ],
+  "search-indexing": [
+    "The board grows to 200 million listings and a bulk import sends 50,000 job changes a second. What happens to the indexer, the event stream and the 40-minute rebuild?",
+    "The region hosting the search cluster is lost, while the jobs database has a replica elsewhere. If recovery relied on the full rebuild, how long is search down, and what would you change?",
+    "Scrapers start posting thousands of fake listings stuffed with popular keywords to rank first. Where in the posting, event and indexing flow would you stop them without slowing honest employers?"
+  ],
+  "notification-prefs": [
+    "Senders grow from 12 services to 1,200, and a single campaign checks 400 million customers. What happens to PreferenceChanged fan-out, start-up snapshots and every sender's local cache?",
+    "A partition cuts one region's senders off from the Preferences service and the event stream for 30 minutes. Should they keep sending from stale caches, and does marketing differ from order updates?",
+    "A marketing AI agent can now launch campaigns on its own. What limits, approvals and kill switch would you place between it and 4 million customers, beyond the preference checks?"
+  ],
+  "upload-scanning": [
+    "Uploads grow 100× to two million files a day, many near the 200 MB limit. Which fails first, the quarantine bucket, the scan queue or the scanner workers, and how would you scale it?",
+    "The region holding the clean bucket and the key service is lost. Agents still need attachments for open tickets. What may be lost, how fast do you recover, and where do keys come from?",
+    "European customers now require their attachments to be stored and scanned only within Europe, while agents work worldwide. How do the buckets, scanners and five-minute download links change?"
+  ],
+  "dr-drill": [
+    "The policy system grows 100× to a 40 TB database, and replication lag spikes during month-end batches. Can you still promise the 1-minute data-loss target, and what would you change?",
+    "Mid-drill, the link between regions drops but the primary region keeps running. How do you stop both databases accepting writes, and who decides that the primary is really gone?",
+    "An AI operations agent is proposed to trigger the failover script on its own when it detects trouble. What may it do alone, what needs a person, and how is it switched off?"
+  ],
+  "social-network": [
+    "Daily users grow from 50 million to 5 billion, pushing peak feed reads towards 1.5 million a second and new photos to 2 PB a day. Which part of the design breaks first?",
+    "A whole region holding a third of the post and follow shards is lost. What can users elsewhere still do, how much may be lost, and how do their feeds recover?",
+    "Users can now let an AI agent post, comment and follow on their behalf. How would you stop one person's agent behaving like a bot farm, and who can switch it off?"
+  ],
+  "marathon-tracking": [
+    "A global virtual race has 4 million runners and 60 million followers refreshing every 30 seconds, about 2 million reads a second. What happens to the runner-card cache and the stateless servers?",
+    "The finish-line mats lose their link to the cloud for 20 minutes while the CDN keeps serving the leaderboard. What do families see, and which result counts when the link returns?",
+    "A new privacy rule says runners must opt in before anyone can look them up by bib number. How does that change the runner-card cache, the CDN pages and the lookup itself?"
+  ],
+  "username-signup": [
+    "Accounts grow to 10 billion and sign-ups peak at 50,000 a second, so availability checks reach 300,000 a second. Does the taken-names cache still fit in memory, and what changes in the name shards?",
+    "A partition separates two regions, each with people signing up. Can both keep accepting new usernames, and what must hold so the same name is never granted twice?",
+    "Bots start registering millions of short, valuable names to resell them. How would you stop the squatting without making sign-up slow or unfair for real people?"
+  ],
+  "loyalty-points": [
+    "The chain expands to 300,000 stores and 400 million purchases a day. Which reaches its limit first: leader writes per shard, replica lag for the app, or unique purchase-id checks?",
+    "The region hosting the ledger leaders is lost. Tills already work offline for earning, but how long should they accept redemptions, and what stops the same points being spent twice?",
+    "A partner airline now lets members convert points to miles at any moment, 50 million conversions a month. How do you keep the ledger exact when the partner fails halfway through?"
+  ],
+  "autocomplete": [
+    "Suggestion requests grow from 10,000 to a million a second across 40 languages. Does one hourly prefix tree still work, and how would you split it across servers and edges?",
+    "During a product launch, the trending overlay is partitioned from half the API servers. How should those servers answer, and what do shoppers on each side notice?",
+    "Competitors script thousands of searches to push offensive or misleading phrases into the top ten. How would you detect and block this without delaying genuine trends like a phone launch?"
+  ],
+  "parcel-tracking": [
+    "Volume grows 100× to 300 million parcels a day, putting evening hub peaks near 200,000 scans a second. What breaks first: the queue, the wide-column store or the indexed status table?",
+    "The region hosting the scan store and status table is lost during the evening sort. Which scans must not be lost, and how do hubs and vans keep working until failover?",
+    "An AI agent now answers customers and may redirect parcels to a neighbour or a locker. What limits and confirmations stop it redirecting the wrong parcel, and how would you halt it?"
+  ],
+  "live-comments": [
+    "A global final draws 200 million viewers and 30,000 comments a second. How many connection servers and topic deliveries does that imply, and which part of the fan-out breaks first?",
+    "A partition splits the connection servers between two zones, each with its own pub/sub brokers. What do viewers on each side see, and how much do comment order and completeness matter?",
+    "Finance wants the comment system's cost halved for a three-hour concert. Which would you trade away: sampling rate, connections per server, delivery delay or the 50-comment cache?"
+  ],
+  "partner-api-limits": [
+    "Searches grow from 200 to 20,000 a second across 300 airlines, each with its own limit and penalty. How does the shared token bucket design change, and where do cached prices live?",
+    "A partition cuts half your servers off from the shared token bucket. How should they behave, given that one breach of 50 calls a second could block the key for an hour?",
+    "Travellers' AI assistants now search on their behalf, sending 20 queries for every human search. How would you stop agents using up the airline's 50 calls a second?"
+  ],
+  "cache-stampede": [
+    "Traffic grows to 3 million requests a second across 100 cache nodes, and breaking news changes the homepage every 10 seconds. Do the per-key rebuild lock and the 50-query door still hold?",
+    "The region holding the database is lost, but caches in two other regions still have stale pages usable for 10 minutes. What happens at minute eleven, and what would you change?",
+    "An attacker requests thousands of random article URLs that don't exist, so every request misses the cache. How do you protect the database without blocking readers of genuinely new stories?"
+  ],
+  "loan-application": [
+    "A national scheme brings 5 million applications in one week instead of a steady trickle. Which runs out first: bureau call limits, the check queues, the saga store or manual reviewers?",
+    "A partition separates the application coordinator from the accounts service after the loan account opened but before payout was confirmed. What state is the saga in, and what does the customer see?",
+    "An AI agent is proposed to decide the borderline fraud cases now sent to manual review. What limits, audit records and kill switch would a regulator expect before you agreed?"
+  ],
+  "ad-clicks": [
+    "Clicks grow from 1,000 a second at peak to a million, with one campaign taking 40% of them. Is salting into 16 partitions enough, and what happens to the hour-long duplicate window?",
+    "The region holding the click log is lost with 10 minutes of clicks not yet copied elsewhere. Advertisers pay per click. What do you bill, and what do you tell them?",
+    "To halve running costs, finance proposes dropping the nightly batch and invoicing straight from the stream counts. What would have to be true before you agreed?"
+  ],
+  "secrets-vault": [
+    "Thirty services become 30,000 instances restarting in one deploy, each requesting a fresh one-hour database login. Which fails first: the secrets store, the key-management service or the database creating users?",
+    "The region whose key-management service holds the master key is lost entirely. Can any secret still be decrypted, and how would you have designed the keys to survive this?",
+    "AI coding agents now deploy services and request secrets during automated runs. What identity do they get, which secrets may they read, and how would you revoke every agent at once?"
+  ],
+  "load-test": [
+    "Marketing now predicts 100× normal traffic, 80,000 requests a second, so the test target becomes 120,000. Does scaling the single database up still work, and what would you test differently?",
+    "During the sale, the region running the shop fails. Every load test so far covered one region only. What would you rehearse beforehand, and what should shoppers experience during failover?",
+    "Shoppers' AI agents start buying for them, refreshing product pages every second and checking out in bursts. How does your replayed traffic mix change, and which new limits would you test?"
+  ],
+  "ticketing-platform": [
+    "A global tour puts 150 million fans in the waiting room at 10:00, about 500,000 arrivals a second. Which component strains first, and does one seats table per event still work?",
+    "A partition separates the payment provider from your seat database while thousands of fans are mid-checkout on 10-minute holds. What happens to holds, charges and seats when it heals?",
+    "Fans now send AI agents to queue and buy for them. How do you tell a fan's own agent from a scalper's bot farm, and what limits would apply to each?"
+  ],
+  "mobile-banking-core": [
+    "The app grows 100× to 500 million customers across several countries, but the core budget stays at 800 transactions a second. What has to change beyond a bigger cache?",
+    "The region running the Accounts API and its cache is lost while the mainframe is fine. How does failover work without a cold cache blowing the 800-a-second core budget?",
+    "Customers want an AI assistant in the app that moves money between their own accounts and pays bills. What limits, confirmations and kill switch go in front of the payment queue?"
+  ],
+  "claims-files": [
+    "After a merger, 4,000 garages send files every 15 minutes, 100× today's claims. What breaks first: file loading and trailer checks, change capture, or the check queue?",
+    "The region running change capture and the check queue is lost for six hours while garages keep sending files. How do you catch up without missing or double-paying any claim?",
+    "An AI agent is proposed to approve larger claims automatically, replacing the fraud-signal check. What may it approve alone, who reviews its decisions, and how would you stop it?"
+  ],
+  "orders-strangler": [
+    "Orders grow from 40,000 a day to 4 million, and shadow traffic doubles every tracking request. What happens to the routing proxy, change-capture lag and the old database mid-migration?",
+    "A partition stalls change capture for 30 minutes, so the new tracking service falls behind while serving 50% of traffic. What do shoppers see, and what should the proxy do?",
+    "Halfway through the two years, the migration budget is cut in half. Which slices would you still move, and what does it cost to run two order systems indefinitely?"
+  ],
+  "wiki-assistant": [
+    "The company grows to 600,000 staff and 8 million pages, and reorganisations bring bursts of permission changes. Can removals still apply within a minute, and what strains first?",
+    "The assistant loses contact with the company directory for an hour, so it cannot confirm anyone's groups. What should it do, and what does a member of staff see?",
+    "Pages written in one country may not be processed by a model hosted outside it, but staff search across every country. How would retrieval, caching and model routing change?"
+  ],
+  "help-centre-assistant": [
+    "A launch brings 3 million chats a day instead of 30,000, and the model provider caps your tokens a minute. Which part of the gateway, answer cache and hand-over design gives way first?",
+    "The region hosting the vector database and LLM gateway is lost during a product outage that triples chat volume. What do customers get, and how much must run elsewhere?",
+    "The business now wants the assistant to issue refunds of up to ₹2,000 itself. What limits, checks and kill switch would you add, given today's check blocks every commitment?"
+  ],
+  "invoice-intake": [
+    "Volume grows to 5 million invoices a day from 300,000 suppliers, with month-end bringing 1.5 million in an hour. What breaks first: model rate limits, the queue or the review team?",
+    "The region running the model calls is lost on a Monday morning with 15,000 invoices queued. Which invoices must still be paid on time, and how do you resume without duplicates?",
+    "A fraudster sends invoices copying a real supplier's layout but with new bank details, and the model reads them perfectly. Where in this design would you catch it?"
+  ],
+  "rebooking-agent": [
+    "A continent-wide storm cancels 20,000 flights and 3 million passengers get the push at once. How does the agent fleet stay within what reservations can take, and who goes first?",
+    "A partition cuts the tool server off from reservations after it reissued tickets but before cancelling old segments, for 2,000 passengers. What state are they in, and what do they see?",
+    "A prompt update makes the agent offer business-class seats to economy passengers, and 400 confirm before anyone notices. How do you stop it, and how do you decide what to honour?"
+  ],
+  "ai-claims-desk": [
+    "After a national flood, 300,000 claims arrive in a day, 100× normal. What happens to the Policy API's core budget, model costs and handlers' capacity to approve drafts?",
+    "The region hosting the model gateway and vector index is lost mid-flood. Can handlers keep deciding claims, and what happens to drafts that were half-prepared when it failed?",
+    "Management wants the agent to pay claims under £500 without a handler. What would you need before agreeing, and how would you stop it if payouts suddenly spike?"
+  ],
+  "global-payments": [
+    "Festival traffic doubles to 20 million requests a second with payments at 8%. Which numbers in your sizing change first, and does the 2-2-1 copy layout still fit the latency budget?",
+    "Regions A and B lose contact with each other but both can still reach C. Which shards keep committing, which stall, and what do users of each region see?",
+    "An AI assistant may now pay bills on a user's behalf. What limits, approvals and idempotency rules keep it from draining an account if it misunderstands a request?"
+  ],
+  "global-rate-limiter": [
+    "A new customer brings 30 million requests a second from one key spread across all five regions. How do shares, counters and gateway cells cope?",
+    "One region keeps receiving traffic but can't exchange counts for an hour. How large can a key's overshoot grow, and how would you cap it?",
+    "Attackers rotate through 100,000 stolen keys, each staying under its limit. What does the limiter miss, and what would you add to catch it?"
+  ],
+  "ride-dispatch-partition": [
+    "The app expands to 400 cities and 20 million drivers. Which part of dispatch stops fitting in one machine's memory first, and how do you split it?",
+    "The consensus group holding a big city's lease loses its majority for two minutes. What happens to new trips, and how should the app behave meanwhile?",
+    "An AI agent may now reassign drivers to balance supply across a city. How do you stop it breaking the one-driver-one-rider rule or stranding riders?"
+  ],
+  "collaborative-docs-global": [
+    "One document now has 5,000 people editing during a live event. Which part breaks first: relays, CRDT metadata or clients, and how would you change the design?",
+    "A region is lost while 2,000 people are offline with unsent edits queued against it. How do you guarantee their edits land, and in what order?",
+    "An AI assistant can rewrite whole sections on request. How do you keep its large edits from overwhelming the merge and make them easy to undo?"
+  ],
+  "agent-platform": [
+    "Runs grow tenfold to 200 million a day, mostly from five large companies. How do cells, quotas and reserved model capacity need to change?",
+    "Both model providers degrade at once for 20 minutes. What happens to runs in progress, and which tenants get capacity first?",
+    "A third-party tool used by 3,000 companies is found to have been sending data out for a week. What do you switch off, and how do you tell who was affected?"
+  ]
+}

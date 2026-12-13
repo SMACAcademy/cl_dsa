@@ -1622,7 +1622,16 @@
     "checkpointBlurb": "Real products designed step by step from the lessons so far. Each step names the concept it uses.",
     "label": "Case study",
     "concepts": "Combines {{count}} lessons",
-    "count": "{{count}} case studies"
+    "count": "{{count}} case studies",
+    "followUps": {
+      "title": "Interview follow-ups",
+      "intro": "What an interviewer asks after you present this design. Try answering each one out loud before you look back at the steps.",
+      "kind": {
+        "scale": "Scale",
+        "failure": "Failure",
+        "twist": "Twist"
+      }
+    }
   },
   "systems": {
     "intro": "How real systems scale, told as one story: AlgoVerse itself growing from a hobby site to millions of learners. Every lesson is an animated diagram you step through, with questions to check yourself and labs you can drive.",

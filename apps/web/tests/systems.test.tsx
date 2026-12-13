@@ -287,3 +287,34 @@ describe("System Design Lab screens", () => {
     },
   );
 });
+
+describe("interview follow-ups", () => {
+  it("every case study has exactly three, and none points at a missing case", async () => {
+    const { FOLLOW_UPS } = await import("../src/features/systems/cases/FollowUps");
+    for (const c of CASES) {
+      const qs = FOLLOW_UPS[c.id];
+      expect(qs, c.id).toHaveLength(3);
+      for (const q of qs ?? []) {
+        expect(q.length, c.id).toBeGreaterThan(40);
+        expect(q, c.id).toMatch(/[?.]$/);
+      }
+    }
+    const ids = new Set(CASES.map((c) => c.id));
+    for (const id of Object.keys(FOLLOW_UPS)) expect(ids.has(id), id).toBe(true);
+  });
+
+  it("appear at the end of a case study, labelled scale, failure and twist", async () => {
+    renderRoute("/systems/case/global-payments");
+    const panel = await screen.findByRole("region", { name: "Interview follow-ups" });
+    expect(within(panel).getAllByRole("listitem")).toHaveLength(3);
+    for (const label of ["Scale", "Failure", "Twist"]) {
+      expect(within(panel).getByText(label)).toBeVisible();
+    }
+  });
+
+  it("don't appear on ordinary lessons", async () => {
+    renderRoute("/systems/caching");
+    await screen.findByRole("heading", { level: 1 });
+    expect(screen.queryByRole("region", { name: "Interview follow-ups" })).toBeNull();
+  });
+});

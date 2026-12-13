@@ -108,5 +108,10 @@
   "help-centre-assistant": "The company launches in two new languages, with articles translated a week after the English ones. How should the assistant answer in that week?",
   "invoice-intake": "Finance wants invoices from new suppliers checked by a person for their first month, whatever the model's confidence. Where does that rule live?",
   "rebooking-agent": "Passengers ask the agent for compensation as well as a new flight. Which new tools would you add, and which would need a person's approval?",
-  "ai-claims-desk": "Handlers start approving drafts without reading them, because they are usually right. How would you notice, and what would you change?"
+  "ai-claims-desk": "Handlers start approving drafts without reading them, because they are usually right. How would you notice, and what would you change?",
+  "global-payments": "The government asks that domestic payments keep working even if the country is cut off from every other country's network. Which parts of your design must change?",
+  "global-rate-limiter": "A large customer wants a guaranteed minimum rate, not just a maximum, even during an attack on someone else's key. How would you provide it?",
+  "ride-dispatch-partition": "Riders can now book a shared ride with up to three strangers going the same way. What new rule must stay exact, and where does it live?",
+  "collaborative-docs-global": "Lawyers need a record of exactly who wrote each word, in order, kept for seven years. How does that fit with merging edits from everywhere?",
+  "agent-platform": "A company asks for proof, for its auditors, that no agent ever acted outside its policies last quarter. What do you show them, and how do you know it's complete?"
 }
