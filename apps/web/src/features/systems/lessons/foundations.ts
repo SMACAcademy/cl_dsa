@@ -776,6 +776,27 @@ export const NAPKIN_MATH: Lesson = {
       },
     },
     {
+      kind: "technique",
+      short: "10M req/s",
+      title: "The same sums at planet scale",
+      body: [
+        "Interviews now ask for numbers like 10 million requests a second. The method doesn't change: 300 million users × 1,000 requests a day ÷ 100,000 s ≈ 3 million a second on average; × 3 for the evening peak ≈ 10 million.",
+        "What changes is that every layer needs its own sum (the edge, the cache, the database shards), and each region must be sized for the day another region fails. The Planet-scale module works through it end to end.",
+      ],
+      table: {
+        head: ["Step", "Working", "Result"],
+        rows: [
+          ["Average", "300M × 1,000 ÷ 100,000", "≈ 3M req/s"],
+          ["Peak", "× 3", "≈ 10M req/s"],
+          ["Per region (3 regions, survive 1 loss)", "after the edge: 5.5M ÷ 2", "2.75M req/s"],
+        ],
+      },
+      scene: {
+        nodes: [{ ...learners, label: "300M users / day", badge: "10M req/s" }, front],
+        links: [both("learners", "front", 4)],
+      },
+    },
+    {
       kind: "recap",
       short: "Recap",
       title: "Recap",

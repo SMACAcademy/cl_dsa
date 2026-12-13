@@ -768,6 +768,23 @@ export const CAP: Lesson = {
       scene: regions(false),
     },
     {
+      kind: "insight",
+      short: "PACELC",
+      title: "PACELC: the everyday trade-off",
+      body: [
+        "CAP only describes the rare moment of a partition. **PACELC** adds the rest of the time: if there is a **P**artition, choose **A**vailability or **C**onsistency; **E**lse, choose **L**atency or **C**onsistency.",
+        "Waiting for copies on other continents makes every write slower, not just during failures. So choose per operation: a balance stays consistent and pays the latency; a like count stays fast and is briefly stale.",
+      ],
+      table: {
+        head: ["Operation", "During a partition", "Normal day"],
+        rows: [
+          ["Withdraw money", "Consistent: refuse", "Consistent: slower"],
+          ["Like a post", "Available", "Fast"],
+        ],
+      },
+      scene: regions(false),
+    },
+    {
       kind: "recap",
       short: "Recap",
       title: "Recap",
