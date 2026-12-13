@@ -217,6 +217,16 @@ export const REDUNDANCY: Lesson = {
       scene: pair({ appA: { badge: "v2.4 · 1%", state: "lit" }, appB: { badge: "v2.3" } }, true),
     },
     {
+      kind: "technique",
+      short: "Regions",
+      title: "When the whole region goes",
+      body: [
+        "Zones protect you from losing one data centre. They don't protect you from losing a **region**: a regional network fault, a power event or a bad regional change.",
+        "Surviving that needs copies in other regions, spare capacity there (with three regions, each normally runs at about two-thirds), routing that moves users within seconds, and nothing in the failover path that depends on the lost region. The Planet-scale module covers it in depth.",
+      ],
+      scene: pair({}, true),
+    },
+    {
       kind: "recap",
       short: "Recap",
       title: "Recap",
@@ -645,6 +655,23 @@ export const TIMEOUTS_RETRIES: Lesson = {
           both("caller", "dbT", 2),
         ],
       },
+    },
+    {
+      kind: "problem",
+      short: "Budgets",
+      title: "Retries multiply across layers",
+      body: [
+        "If the app, the service behind it and the database client each retry 3 times, one failing request can become 4 × 4 × 4 = 64 attempts at the bottom. At millions of requests a second, that turns a blip into an outage.",
+        "Retry at one layer only, give each client a **retry budget** (for example, retries may add at most 10% to its traffic), and honour “retry after” hints from busy services.",
+      ],
+      quiz: {
+        question:
+          "Three layers each retry a failed call 3 times. How many calls can one request cause at the bottom?",
+        options: ["9", "27", "64"],
+        answer: 2,
+        why: "Each layer makes up to 4 attempts (1 + 3 retries), and they multiply: 4 × 4 × 4 = 64.",
+      },
+      scene: chainT({ caller: { badge: "retry budget 10%" } }),
     },
     {
       kind: "recap",

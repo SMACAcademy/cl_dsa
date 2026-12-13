@@ -7,6 +7,8 @@ import { CAP, CONSISTENT_HASHING, SHARDING, UNIQUE_IDS } from "./data2";
 import { CONSENSUS, FILES_MEDIA, TRANSACTIONS } from "./data3";
 import { API_FACADE, CHANGE_DATA_CAPTURE, FILE_BATCH, MAINFRAMES, STRANGLER_FIG } from "./legacy";
 import { LATENCY_THROUGHPUT, NAPKIN_MATH, REQUEST_JOURNEY } from "./foundations";
+import { CAPACITY_PLANNING, CONSISTENCY_MODELS, QUORUMS_CLOCKS } from "./planet";
+import { CELLS_BLAST_RADIUS, CONFLICT_RESOLUTION, MULTI_REGION } from "./planet2";
 import { LOAD_BALANCING } from "./loadBalancing";
 import { OBSERVABILITY, RATE_LIMITING, REDUNDANCY, TIMEOUTS_RETRIES } from "./reliability";
 import { CACHING, CDN, SCALE_UP_OUT, STATELESS } from "./scaling";
@@ -106,6 +108,21 @@ const ALL_MODULES: Module[] = [
     blurb:
       "Adding language models safely: gateways, answers from your own documents, agents, guardrails and evals.",
     lessons: [LLM_CALLS, RAG, AI_AGENTS, GUARDRAILS, EVALS_COST],
+  },
+  {
+    id: "planet",
+    number: "12",
+    title: "Planet-scale systems",
+    blurb:
+      "Interview-grade depth: 10 million requests a second, consistency under partitions, surviving a region failure, and containing every failure.",
+    lessons: [
+      CAPACITY_PLANNING,
+      CONSISTENCY_MODELS,
+      QUORUMS_CLOCKS,
+      CONFLICT_RESOLUTION,
+      MULTI_REGION,
+      CELLS_BLAST_RADIUS,
+    ],
   },
 ];
 

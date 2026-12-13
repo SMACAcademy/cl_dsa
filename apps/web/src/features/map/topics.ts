@@ -119,6 +119,7 @@ export const STAGES: readonly { key: string; topics: readonly Topic[] }[] = [
       // Newer modules that sit beyond the pyramid's fixed shape.
       moduleTopic("legacy"),
       moduleTopic("ai"),
+      moduleTopic("planet"),
     ],
   },
 ];
