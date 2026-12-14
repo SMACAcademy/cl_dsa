@@ -35,6 +35,9 @@ import {
   GRID_COLS,
   GRID_ROWS,
   type LinkMode,
+  REGION_HUE,
+  REGION_IDS,
+  type RegionId,
   type PaletteItem,
   toScene,
 } from "./model";
@@ -98,6 +101,8 @@ export type EditorProps = {
   resultExtra?: (mine: Scene) => ReactNode;
   /** Content after the result panel, given the current design and the latest result. */
   after?: (design: Design, result: Grade | null) => ReactNode;
+  /** Let boxes be placed in regions A, B and C (drawn as frames). */
+  regions?: boolean;
 };
 
 /**
@@ -112,6 +117,7 @@ export function DesignEditor({
   onChecked,
   resultExtra,
   after,
+  regions = false,
 }: EditorProps) {
   const { t } = useTranslation();
   const [design, setDesign] = useState<Design>(initial);
@@ -231,6 +237,23 @@ export function DesignEditor({
       ...d,
       nodes: d.nodes.map((n) => (n.id === id ? { ...n, label: label.slice(0, 40) } : n)),
     }));
+  }
+
+  function setRegion(id: string, region: RegionId | undefined) {
+    setDesign((d) => ({
+      ...d,
+      nodes: d.nodes.map((n) => {
+        if (n.id !== id) return n;
+        const { region: _old, ...rest } = n;
+        void _old;
+        return region ? { ...rest, region } : rest;
+      }),
+    }));
+    setStatus(
+      region
+        ? t("lab.status.region", { label: nameOf(id), region })
+        : t("lab.status.noRegion", { label: nameOf(id) }),
+    );
   }
 
   function setMode(i: number, mode: LinkMode) {
@@ -497,6 +520,7 @@ export function DesignEditor({
                   transformOrigin: "0 0",
                 }}
               >
+                {regions && <RegionFrames design={shown} />}
                 <Links design={shown} animate={!reduced && !dragging} />
                 {design.nodes.length === 0 && (
                   <p className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">
@@ -517,11 +541,12 @@ export function DesignEditor({
                       }}
                       type="button"
                       aria-pressed={isSel}
-                      aria-label={t("lab.nodeName", {
+                      aria-label={t(n.region ? "lab.nodeNameRegion" : "lab.nodeName", {
                         label: n.label,
                         kind: kindName(n.kind),
                         col: n.col + 1,
                         row: n.row + 1,
+                        region: n.region,
                       })}
                       onPointerDown={(e) => onPointerDown(e, { id: n.id })}
                       onPointerMove={onPointerMove}
@@ -593,6 +618,7 @@ export function DesignEditor({
                 others={design.nodes.filter((n) => n.id !== sel.id)}
                 kindName={kindName(sel.kind)}
                 onRename={(label) => rename(sel.id, label)}
+                onRegion={regions ? (r) => setRegion(sel.id, r) : undefined}
                 onConnect={(to) => connect(sel.id, to)}
                 onConnectByClick={() => {
                   setConnecting(sel.id);
@@ -777,6 +803,7 @@ function Inspector({
   others,
   kindName,
   onRename,
+  onRegion,
   onConnect,
   onConnectByClick,
   onRemove,
@@ -785,6 +812,7 @@ function Inspector({
   others: readonly DesignNode[];
   kindName: string;
   onRename: (label: string) => void;
+  onRegion?: (region: RegionId | undefined) => void;
   onConnect: (to: string) => void;
   onConnectByClick: () => void;
   onRemove: () => void;
@@ -808,6 +836,26 @@ function Inspector({
           className="w-full rounded-control border border-line bg-surface px-2 py-1"
         />
       </div>
+      {onRegion && (
+        <div className="space-y-1">
+          <label htmlFor={`${id}-region`} className="block font-medium">
+            {t("lab.region")}
+          </label>
+          <select
+            id={`${id}-region`}
+            value={node.region ?? ""}
+            onChange={(e) => onRegion((e.target.value || undefined) as RegionId | undefined)}
+            className="w-full rounded-control border border-line bg-surface px-2 py-1"
+          >
+            <option value="">{t("lab.noRegion")}</option>
+            {REGION_IDS.map((r) => (
+              <option key={r} value={r}>
+                {t("lab.regionName", { region: r })}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
       {others.length > 0 && (
         <div className="space-y-1">
           <label htmlFor={`${id}-to`} className="block font-medium">
@@ -841,6 +889,37 @@ function Inspector({
         {t("lab.remove")}
       </button>
     </div>
+  );
+}
+
+/** A labelled, dashed frame around each region's boxes. Decorative: boxes name their region. */
+function RegionFrames({ design }: { design: Design }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {REGION_IDS.map((r) => {
+        const members = design.nodes.filter((n) => n.region === r);
+        if (members.length === 0) return null;
+        const cols = members.map((n) => n.col);
+        const rows = members.map((n) => n.row);
+        const left = Math.min(...cols) * CELL_W + 2;
+        const top = Math.min(...rows) * CELL_H + 2;
+        const width = (Math.max(...cols) - Math.min(...cols) + 1) * CELL_W - 4;
+        const height = (Math.max(...rows) - Math.min(...rows) + 1) * CELL_H - 4;
+        return (
+          <div
+            key={r}
+            aria-hidden="true"
+            className={`scene-hue-${REGION_HUE[r]} pointer-events-none absolute rounded-panel border-2 border-dashed border-[var(--h)] bg-[color-mix(in_oklab,var(--h)_8%,transparent)]`}
+            style={{ left, top, width, height }}
+          >
+            <span className="absolute -top-2.5 left-2 rounded bg-surface px-1 text-[10px] font-semibold text-[var(--h)] uppercase">
+              {t("lab.regionName", { region: r })}
+            </span>
+          </div>
+        );
+      })}
+    </>
   );
 }
 

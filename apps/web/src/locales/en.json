@@ -1850,7 +1850,9 @@
       "already": "{{from}} and {{to}} are already connected.",
       "full": "The canvas is full. Remove a box first.",
       "cleared": "The canvas is empty.",
-      "checked": "Checked: {{score}} out of 100."
+      "checked": "Checked: {{score}} out of 100.",
+      "region": "{{label}} is now in region {{region}}.",
+      "noRegion": "{{label}} is no longer in a region."
     },
     "kind": {
       "user": "people",
@@ -1953,6 +1955,48 @@
       "more": "Stuck? Press Give me a hint again to see how to fix it.",
       "tryThis": "Try this: {{hint}}",
       "none": "The checks find nothing missing. Press Check my design to see your score."
+    },
+    "nodeNameRegion": "{{label}} ({{kind}}), region {{region}}, column {{col}}, row {{row}}",
+    "region": "Region",
+    "noRegion": "No region",
+    "regionName": "Region {{region}}",
+    "interview": {
+      "title": "Interview mode",
+      "intro": "Practise the way senior interviews run: estimate first, then design across regions, then handle curveballs one at a time. The report shows what mid-level, senior and staff answers add.",
+      "cardRounds_one": "{{count}} round",
+      "cardRounds_other": "{{count}} rounds",
+      "missing": "There is no interview called “{{id}}”.",
+      "stepsLabel": "Interview rounds",
+      "round": {
+        "estimates": "Estimates",
+        "design": "Design",
+        "curveball": "Curveball {{n}}",
+        "report": "Report"
+      },
+      "estimatesIntro": "Work these out before you draw. Rough is fine: answers within the tolerance count, and the working is shown after you check.",
+      "checkEstimates": "Check my estimates",
+      "correct": "Within range",
+      "wrong": "Not quite",
+      "expected": "Expected about {{value}}",
+      "nextDesign": "Next: draw the design",
+      "designIntro": "Draw your design for the brief. Put boxes into regions A, B and C from the Region setting of a selected box. Check it as often as you like, then move on to the curveballs.",
+      "curveballOf": "Curveball {{n}} of {{total}}",
+      "curveballHelp": "Change your design to handle this. Its checks are added to your result when you press Check my design.",
+      "previous": "Previous round",
+      "nextCurveball": "Next: curveball {{n}}",
+      "finish": "Finish: see my report",
+      "report": "Your interview report",
+      "roundScores": "Round by round",
+      "missedBase": "Still missing from the base design",
+      "levels": "What each level of answer adds",
+      "level": {
+        "mid": "Mid-level",
+        "senior": "Senior",
+        "staff": "Staff"
+      },
+      "backToDesign": "Back to the design",
+      "startAgain": "Start the interview again",
+      "confirmReset": "Click again to clear your answers"
     }
   },
   "landing": {

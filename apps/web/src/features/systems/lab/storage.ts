@@ -1,6 +1,14 @@
 import { STORAGE_KEYS } from "../../../lib/progress";
 import { KIND_HUE, type NodeKind } from "../model";
-import { type Design, type DesignLink, type DesignNode, GRID_COLS, GRID_ROWS } from "./model";
+import {
+  type Design,
+  type DesignLink,
+  type DesignNode,
+  GRID_COLS,
+  GRID_ROWS,
+  REGION_IDS,
+  type RegionId,
+} from "./model";
 
 /** Per problem: the best score and the current drawing, kept in this browser only. */
 type Saved = Record<string, { best?: number; draft?: Design }>;
@@ -50,6 +58,7 @@ export function cleanDesign(value: unknown): Design {
       col: n.col as number,
       row: n.row as number,
       ...(typeof n.role === "string" ? { role: n.role } : {}),
+      ...(REGION_IDS.includes(n.region as RegionId) ? { region: n.region } : {}),
     });
   }
   const ids = new Set(nodes.map((n) => n.id));

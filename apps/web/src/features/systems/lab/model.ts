@@ -1,4 +1,4 @@
-import type { Flow, Level, NodeKind, Scene } from "../model";
+import type { Flow, Hue, Level, NodeKind, Scene, Zone } from "../model";
 
 /** "sync": the caller waits for a reply. "async": it sends and moves on. */
 export type LinkMode = "sync" | "async";
@@ -12,7 +12,14 @@ export type DesignNode = {
   label: string;
   col: number;
   row: number;
+  /** The region the box runs in, for designs that span regions. */
+  region?: RegionId;
 };
+
+/** Regions a design can span. */
+export type RegionId = "A" | "B" | "C";
+export const REGION_IDS: readonly RegionId[] = ["A", "B", "C"];
+export const REGION_HUE: Record<RegionId, Hue> = { A: "blue", B: "green", C: "amber" };
 
 /** A connection, drawn from the box that starts the conversation. */
 export type DesignLink = { from: string; to: string; mode: LinkMode };
@@ -105,14 +112,34 @@ export function flowsOf(d: Design, l: DesignLink): Flow[] {
 
 /** The design as a 3D scene: columns run left to right, rows top to bottom on screen. */
 export function toScene(d: Design): Scene {
+  const nodes = d.nodes.map((n) => ({
+    id: n.id,
+    kind: n.kind,
+    label: n.label,
+    x: (1.25 * n.col + 2.1 * n.row) / 2,
+    y: (2.1 * n.row - 1.25 * n.col) / 2,
+  }));
+  // The 3D view is turned 45° from the canvas, so a region's outline would sweep across its
+  // neighbours. Instead each box in a region stands on a tile in the region's colour, and the
+  // first tile carries the region's name.
+  const zones: Zone[] = [];
+  for (const r of REGION_IDS) {
+    nodes
+      .filter((_, i) => d.nodes[i]?.region === r)
+      .forEach((m, i) =>
+        zones.push({
+          label: i === 0 ? `Region ${r}` : "",
+          x1: m.x - 0.75,
+          y1: m.y - 0.75,
+          x2: m.x + 0.75,
+          y2: m.y + 0.75,
+          hue: REGION_HUE[r],
+        }),
+      );
+  }
   return {
-    nodes: d.nodes.map((n) => ({
-      id: n.id,
-      kind: n.kind,
-      label: n.label,
-      x: (1.25 * n.col + 2.1 * n.row) / 2,
-      y: (2.1 * n.row - 1.25 * n.col) / 2,
-    })),
+    nodes,
     links: d.links.map((l) => ({ from: l.from, to: l.to, flows: flowsOf(d, l) })),
+    zones: zones.length ? zones : undefined,
   };
 }

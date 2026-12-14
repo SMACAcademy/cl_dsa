@@ -61,6 +61,12 @@ const sectionRoutes: RouteObject[] = NAV_ITEMS.filter((item) => item.id !== "das
           }),
         },
         {
+          path: "systems/lab/interview/:interviewId",
+          lazy: async () => ({
+            Component: (await import("../features/systems/lab/InterviewPage")).InterviewPage,
+          }),
+        },
+        {
           path: "systems/lab/own/:ownId",
           lazy: async () => ({
             Component: (await import("../features/systems/lab/OwnProblemPage")).OwnProblemPage,
@@ -214,6 +220,7 @@ export const ROUTE_PATHS: readonly string[] = [
   "/systems/lab/link-shortener",
   "/systems/rag",
   "/systems/lab/booking-agent",
+  "/systems/lab/interview/interview-payments",
   "/systems/no-such-lesson",
   "/algorithms/no-such-item",
 ];
