@@ -5,6 +5,7 @@
  */
 import { ALGORITHMS, itemPath, STRUCTURES } from "../features/catalog/catalog";
 import { CASES } from "../features/systems/cases";
+import { INTERVIEWS } from "../features/systems/lab/interviews";
 import { LAB_PROBLEMS } from "../features/systems/lab/problems";
 import { LESSONS } from "../features/systems/lessons";
 import en from "../locales/en.json" with { type: "json" };
@@ -26,6 +27,7 @@ export function staticPages(): StaticPage[] {
     ...LESSONS.map((l) => ({ path: `/systems/${l.id}`, title: titled(l.title) })),
     ...CASES.map((c) => ({ path: `/systems/case/${c.id}`, title: titled(c.title) })),
     ...LAB_PROBLEMS.map((p) => ({ path: `/systems/lab/${p.id}`, title: titled(p.title) })),
+    ...INTERVIEWS.map((p) => ({ path: `/systems/lab/interview/${p.id}`, title: titled(p.title) })),
   ];
   const seen = new Set<string>();
   return pages.filter((p) => !seen.has(p.path) && seen.add(p.path));

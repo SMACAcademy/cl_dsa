@@ -1,5 +1,5 @@
 import type { NodeKind } from "../model";
-import type { Design, DesignNode, LinkMode } from "./model";
+import type { Design, DesignNode, LinkMode, RegionId } from "./model";
 
 /** Matches boxes by kind, by role, or either. */
 export type Sel = { kinds?: readonly NodeKind[]; roles?: readonly string[] };
@@ -169,6 +169,69 @@ export function onlyVia(d: Design, target: Sel, allowed: Sel): boolean {
     return out;
   });
   return touching.length > 0 && touching.every((n) => matches(n, allowed));
+}
+
+/* ---------- regions ---------- */
+
+/** The regions that hold at least one `sel` box. */
+export function regionsWith(d: Design, sel: Sel): Set<RegionId> {
+  return new Set(
+    pick(d, sel)
+      .map((n) => n.region)
+      .filter((r): r is RegionId => r !== undefined),
+  );
+}
+
+/** `sel` boxes run in at least `n` different regions. */
+export const inRegions = (d: Design, sel: Sel, n: number) => regionsWith(d, sel).size >= n;
+
+/** Every region the design uses has a `sel` box of its own. Needs at least two regions. */
+export function everyRegionHas(d: Design, sel: Sel): boolean {
+  const used = regionsWith(d, { kinds: d.nodes.map((n) => n.kind) });
+  const have = regionsWith(d, sel);
+  return used.size >= 2 && [...used].every((r) => have.has(r));
+}
+
+/** A link joins an `a` box and a `b` box in two different regions (optionally of one mode). */
+export function crossRegionLinked(d: Design, a: Sel, b: Sel, mode?: LinkMode): boolean {
+  const nodes = byId(d);
+  return d.links.some((l) => {
+    if (mode && l.mode !== mode) return false;
+    const f = nodes.get(l.from);
+    const t = nodes.get(l.to);
+    if (!f?.region || !t?.region || f.region === t.region) return false;
+    return (matches(f, a) && matches(t, b)) || (matches(f, b) && matches(t, a));
+  });
+}
+
+/**
+ * No box waits on a box in another region: no "waits for a reply" link crosses regions, except
+ * between two `except` boxes (such as a database copying to its replicas). Needs two regions.
+ */
+export function noCrossRegionWait(d: Design, except?: Sel): boolean {
+  const nodes = byId(d);
+  const used = new Set(d.nodes.map((n) => n.region).filter(Boolean));
+  if (used.size < 2) return false;
+  return !d.links.some((l) => {
+    if (l.mode !== "sync") return false;
+    const f = nodes.get(l.from);
+    const t = nodes.get(l.to);
+    if (!f?.region || !t?.region || f.region === t.region) return false;
+    return !(except && matches(f, except) && matches(t, except));
+  });
+}
+
+/** Some `from` box links directly to `to` boxes in at least `n` different regions. */
+export function reachesRegions(d: Design, from: Sel, to: Sel, n: number): boolean {
+  const nodes = byId(d);
+  return pick(d, from).some((f) => {
+    const regions = new Set<RegionId>();
+    for (const l of d.links) {
+      const other = l.from === f.id ? nodes.get(l.to) : l.to === f.id ? nodes.get(l.from) : null;
+      if (other?.region && matches(other, to)) regions.add(other.region);
+    }
+    return regions.size >= n;
+  });
 }
 
 /** No sync link from an `a` box to a `b` box (and at least one of each exists). */

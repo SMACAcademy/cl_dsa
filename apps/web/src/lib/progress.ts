@@ -19,6 +19,7 @@ export const STORAGE_KEYS = {
   autoplay: "algoverse.autoplay",
   lab: "algoverse.lab.v1",
   labOwn: "algoverse.labown.v1",
+  labInterview: "algoverse.labinterview.v1",
 } as const;
 
 function read<T>(key: string, fallback: T): T {
@@ -120,6 +121,7 @@ export function resetProgress(): void {
     STORAGE_KEYS.lessonsDone,
     STORAGE_KEYS.lab,
     STORAGE_KEYS.labOwn,
+    STORAGE_KEYS.labInterview,
   ]) {
     try {
       window.localStorage.removeItem(key);

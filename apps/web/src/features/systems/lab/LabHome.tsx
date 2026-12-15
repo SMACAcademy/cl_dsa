@@ -6,6 +6,8 @@ import { useDocumentTitle } from "../../../lib/useDocumentTitle";
 import { PASS_SCORE } from "./grade";
 import { LAB_PROBLEMS } from "./problems";
 import { button, primary } from "./DesignEditor";
+import { INTERVIEWS } from "./interviews";
+import { readInterviewBest } from "./interviewStorage";
 import { createOwn, listOwn } from "./ownStorage";
 import { readBest } from "./storage";
 
@@ -66,8 +68,50 @@ export function LabHome() {
         })}
       </ul>
 
+      <Interviews />
+
       <OwnProblems />
     </div>
+  );
+}
+
+/** Interview mode: multi-round problems at the senior interview bar. */
+function Interviews() {
+  const { t } = useTranslation();
+  const id = useId();
+  const [best] = useState(() => new Map(INTERVIEWS.map((p) => [p.id, readInterviewBest(p.id)])));
+  return (
+    <section aria-labelledby={`${id}-iv`} className="space-y-3">
+      <div className="space-y-1">
+        <h2 id={`${id}-iv`} className="text-lg font-semibold">
+          {t("lab.interview.title")}
+        </h2>
+        <p className="max-w-prose text-sm text-muted">{t("lab.interview.intro")}</p>
+      </div>
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {INTERVIEWS.map((p) => {
+          const score = best.get(p.id);
+          return (
+            <li key={p.id}>
+              <Link
+                to={`/systems/lab/interview/${p.id}`}
+                className="flex h-full flex-col gap-2 rounded-panel border border-line bg-raised p-4 transition-colors hover:border-accent"
+              >
+                <span className="font-medium">{p.title}</span>
+                <span className="text-sm text-muted">{p.tagline}</span>
+                <span className="mt-auto flex flex-wrap gap-2 pt-1 text-xs text-muted">
+                  <span>{t("lab.interview.cardRounds", { count: 3 + p.curveballs.length })}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{t("systems.minutes", { count: p.minutes })}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{score === undefined ? t("lab.notTried") : t("lab.best", { score })}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

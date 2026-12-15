@@ -143,6 +143,7 @@ function OwnEditor({ start }: { start: OwnProblem }) {
         checks={GENERAL_CHECKS}
         initial={start.draft}
         onChange={onChange}
+        regions
         resultExtra={() => <p className="text-sm text-muted">{t("lab.own.checksNote")}</p>}
         after={(design, result) => (
           <ReviewWithAI
