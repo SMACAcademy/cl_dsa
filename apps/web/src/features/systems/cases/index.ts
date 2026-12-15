@@ -149,6 +149,14 @@ import {
   GLOBAL_RATE_LIMITER,
   RIDE_DISPATCH_PARTITION,
 } from "./batch19";
+import {
+  EVENT_LOG,
+  METRICS_PLATFORM,
+  ORDER_MATCHING,
+  TRENDING_TOPICS,
+  VIDEO_CALLS,
+  WEB_CRAWLER,
+} from "./batch20";
 
 /** Within a checkpoint, studies appear in this order: smaller combinations first. */
 const ALL: readonly CaseStudy[] = [
@@ -267,6 +275,12 @@ const ALL: readonly CaseStudy[] = [
   COLLABORATIVE_DOCS_GLOBAL,
   GLOBAL_PAYMENTS,
   AGENT_PLATFORM,
+  EVENT_LOG,
+  WEB_CRAWLER,
+  ORDER_MATCHING,
+  TRENDING_TOPICS,
+  METRICS_PLATFORM,
+  VIDEO_CALLS,
 ];
 
 const moduleIndexOf = (lessonId: string) =>
