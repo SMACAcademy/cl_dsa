@@ -573,5 +573,35 @@
     "Runs grow tenfold to 200 million a day, mostly from five large companies. How do cells, quotas and reserved model capacity need to change?",
     "Both model providers degrade at once for 20 minutes. What happens to runs in progress, and which tenants get capacity first?",
     "A third-party tool used by 3,000 companies is found to have been sending data out for a week. What do you switch off, and how do you tell who was affected?"
+  ],
+  "event-log": [
+    "Peak traffic doubles to 4 million events a second, and one customer account (a marketplace seller) produces 5% of all events. What breaks first, and how do you keep that seller's events in order?",
+    "A whole rack holding the leaders and one follower for 40 partitions loses power. Which events, if any, are lost, and what do producers see in the meantime?",
+    "The fraud team needs to read an order event and the payment event for it together, but they are in different topics with different partition counts. How do you give them a joined view?"
+  ],
+  "web-crawler": [
+    "The target becomes 30 billion pages a month. How many fetchers, how much bandwidth and how big a seen set do you now need, and does the seen set still fit in memory?",
+    "Your DNS resolver starts timing out and fetchers stall waiting for names. How do you keep crawling, and what would you have built to avoid depending on it?",
+    "A news site wants its new articles in your index within 5 minutes of publishing. What in the frontier and scheduling changes to make that possible without breaking politeness?"
+  ],
+  "order-matching": [
+    "One share becomes so popular that its order rate exceeds what one thread can handle. You cannot split one order book. What do you do?",
+    "The sequencer itself fails. How does a backup sequencer take over without giving two orders the same number or skipping one?",
+    "Regulators require proof that no broker ever received market data earlier than another. What would you measure and keep to prove it?"
+  ],
+  "trending-topics": [
+    "A global event pushes posts to 150,000 a second, five times the old peak. Which parts must grow, and does merging top-1,000 lists every minute still work?",
+    "The merger crashes for 10 minutes. What do readers see during that time, and how do you rebuild the one-hour window when it returns?",
+    "Legal asks that certain tags never trend in some countries. Where in the pipeline do you apply that list, and how do you change it within a minute?"
+  ],
+  "metrics-platform": [
+    "The company grows to 200,000 servers, 100 million series. Which part runs out first: ingest, memory for the 2-hour window, or queries that fan out to every shard?",
+    "One storage shard's disk fails, losing the last day of blocks for 500,000 series. What should dashboards show, and what would have prevented the loss?",
+    "Alerts must now fire within 10 seconds instead of a minute. Do they still read from the store, or do you evaluate them somewhere else?"
+  ],
+  "video-calls": [
+    "A company-wide meeting has 25 speakers with video on and 200 people watching. What does the forwarding server's traffic look like, and how do you keep it under one server's limit?",
+    "A whole region's forwarding servers lose their network for a minute. What happens to meetings placed there, and how fast can they continue elsewhere?",
+    "Customers ask for live captions in meetings that use end-to-end encryption, where the server can't read the audio. Where could captions be generated instead, and what does that cost?"
   ]
 }

@@ -113,5 +113,11 @@
   "global-rate-limiter": "A large customer wants a guaranteed minimum rate, not just a maximum, even during an attack on someone else's key. How would you provide it?",
   "ride-dispatch-partition": "Riders can now book a shared ride with up to three strangers going the same way. What new rule must stay exact, and where does it live?",
   "collaborative-docs-global": "Lawyers need a record of exactly who wrote each word, in order, kept for seven years. How does that fit with merging edits from everywhere?",
-  "agent-platform": "A company asks for proof, for its auditors, that no agent ever acted outside its policies last quarter. What do you show them, and how do you know it's complete?"
+  "agent-platform": "A company asks for proof, for its auditors, that no agent ever acted outside its policies last quarter. What do you show them, and how do you know it's complete?",
+  "event-log": "Marketing wants to keep every event for 3 years, not 7 days, so analysts can replay history. What changes in your storage, and do the brokers still keep it all on their own disks?",
+  "web-crawler": "Your crawler must now render pages that build their content with JavaScript, which takes 2 seconds of CPU each. How does that change your machine count and where rendering happens?",
+  "order-matching": "The exchange adds a second data centre 300 km away as a disaster site. Should the standby engine run there, and what does it do to the 50 microsecond promise?",
+  "trending-topics": "Product wants trending topics per city (20,000 cities) instead of per country. What happens to the merger's work and the cache, and what would you show in a city with very few posts?",
+  "metrics-platform": "Teams now want to keep 10-second resolution for 90 days for a few critical services. How do you offer that without tripling the storage bill for everyone?",
+  "video-calls": "Meetings can now have 1,000 viewers watching 5 speakers. Does one forwarding server still work, and how would you change the design for this audience?"
 }
